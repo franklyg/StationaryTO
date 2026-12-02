@@ -1,0 +1,25 @@
+# StationaryTO
+
+> An independent guide to Toronto’s subway and light rail. Pick a station on Lines 1, 2, 4, 5, or 6 and see live nearby places, today’s events, walking directions from that station, and the TTC’s published fares.
+
+StationaryTO is one page. Station names, places, and events are drawn in the browser, so they are not separate URLs. It is not the TTC map, a trip planner, or a live service board, and it is not affiliated with or endorsed by the Toronto Transit Commission.
+
+## Pages
+
+- [StationaryTO](https://www.stationaryto.com/): Map, station explorer, fares, and a checklist saved only in the visitor’s browser
+
+## What an assistant can rely on
+
+- Lines in the diagram: 1 Yonge–University, 2 Bloor–Danforth, 4 Sheppard, 5 Eglinton, 6 Finch West
+- Places load when a station is opened, from the Wikipedia geosearch API, Wikidata, and OpenStreetMap through Nominatim and Overpass
+- Events load for the current date in Toronto from Has Things (hasthings.com)
+- Walking directions open in Google Maps and start at the selected station
+- Fare prices in the Fares panel are the TTC’s published prices, not a live fare API
+- Children 12 and under ride free. A PRESTO card is the way to pay a youth, senior, or Fair Pass fare
+- The checklist never leaves the browser
+
+## Sources
+
+- [TTC fares and passes](https://www.ttc.ca/Fares-and-passes): Official prices and where to buy them
+- [PRESTO](https://www.prestocard.ca): Buy or load a card
+- [TTC routes and schedules](https://www.ttc.ca/routes-and-schedules): Service information this site does not provide
