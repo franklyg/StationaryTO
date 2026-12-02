@@ -1,7 +1,5 @@
-/* Google Analytics skeleton.
-   Paste a GA4 Measurement ID to start sending data. Example: "G-ABC123XYZ"
-   While this is empty, the Google script is not loaded and nothing is sent. */
-const GA_MEASUREMENT_ID = "";
+/* GA4 Measurement ID. Ads stay off; page and place events are sent. */
+const GA_MEASUREMENT_ID = "G-NK467TX2RP";
 
 function track(name, params) {
   if (!GA_MEASUREMENT_ID || typeof gtag !== "function") return;

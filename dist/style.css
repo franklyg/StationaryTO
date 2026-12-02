@@ -120,4 +120,19 @@ dialog li a{color:#fff}
 .panel-open .surprise{display:inline-block}
 @media(max-width:1100px){.panel-open .map-stage,body.stops-open .map-stage{left:0;right:0}.discovery{width:min(400px,calc(100vw - 32px))}.stops-panel{width:300px}.panel-open .surprise{display:inline-block}}
 @media(max-width:800px){body.stops-open .map-stage{left:0}.stops-panel{width:min(88vw,340px)}}
+@media(max-width:760px){.card-bottom{align-items:flex-start}.card-links{width:100%;margin:8px 0 0;gap:8px}.card-links a{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:14px;font-weight:650}}
 @media(max-width:760px){header{top:10px;left:10px;right:10px;height:58px;border-radius:18px}.search-wrap{top:78px}.stops-panel{top:128px;left:10px;bottom:10px}.discovery{left:10px!important;right:10px!important;top:auto!important;bottom:10px;width:auto!important;max-height:min(72dvh,640px)!important;border-radius:24px;transform:translateY(16px)}.panel-open .discovery{transform:none}.panel-open .overview,.panel-open .map-controls,.panel-open .map-bottom,.panel-open .surprise{visibility:visible}.map-stage>svg{top:78px;height:calc(100% - 150px)}}
+
+.skip-link{position:fixed;left:16px;top:16px;z-index:80;padding:12px 16px;border-radius:999px;background:#fff;color:#111;font-weight:750;text-decoration:none;transform:translateY(-180%)}
+.skip-link:focus{transform:none;outline:3px solid #f0c020;outline-offset:3px}
+#app:focus{outline:none}
+#app:focus-visible{outline:3px solid #fff;outline-offset:-8px}
+.map-footnote,.distance-note,.range-scale{color:#cfcfcf}
+.map-footnote button,.map-footnote a{color:#fff;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}
+.map-controls button,.tooltip-close,.panel-close,.close-dialog,.navbtn,.helpbtn{min-width:44px;min-height:44px}
+.tooltip-close,.panel-close,.close-dialog{display:grid;place-items:center}
+.search-results button{min-height:44px}
+.station-node:focus-visible .hot-ring{opacity:1;stroke:#fff;stroke-width:3}
+@media(min-width:701px){.map-controls{bottom:156px}}
+@media(min-width:801px){body.stops-open .map-bottom{left:348px;max-width:none}}
+@media(max-width:700px){.overview,.surprise{bottom:210px}.map-controls{bottom:270px}}
