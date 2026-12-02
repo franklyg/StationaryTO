@@ -1,4 +1,4 @@
-/* GA4 Measurement ID. Ads stay off; page and place events are sent. */
+/* GA4 Measurement ID. AdSense Auto ads load from index.html. */
 const GA_MEASUREMENT_ID = "G-NK467TX2RP";
 
 function track(name, params) {
@@ -11,9 +11,9 @@ function track(name, params) {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag("consent", "default", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
+    ad_storage: "granted",
+    ad_user_data: "granted",
+    ad_personalization: "granted",
     analytics_storage: "granted"
   });
   gtag("js", new Date());
