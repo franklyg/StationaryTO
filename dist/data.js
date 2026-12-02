@@ -1,15 +1,66 @@
 // Schematic positions are independent of geographic station coordinates.
-const lines={1:{name:'Yonge–University',color:'#f2bd21'},2:{name:'Bloor–Danforth',color:'#14965b'},4:{name:'Sheppard',color:'#ac348b'},5:{name:'Eglinton',color:'#ee7825'},6:{name:'Finch West',color:'#62636a'}};
+const lines={1:{name:'Yonge–University',color:'#f0c020'},2:{name:'Bloor–Danforth',color:'#009949'},4:{name:'Sheppard',color:'#b01068'},5:{name:'Eglinton',color:'#e7792b'},6:{name:'Finch West',color:'#8c8c8c'}};
 const stations=[];const routes={};
 function route(line,items){routes[line]=items.map(([name,x,y,lat,lon])=>{let s=stations.find(s=>s.name===name);if(s){s.lines.push(line);return s} s={id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,x,y,lat,lon,lines:[line]};stations.push(s);return s});}
-route(1,[['Vaughan Metropolitan Centre',360,40,43.794,-79.527],['Highway 407',400,80,43.784,-79.523],['Pioneer Village',440,120,43.777,-79.510],['York University',480,160,43.774,-79.499],['Finch West',520,200,43.765,-79.491],['Downsview Park',560,240,43.754,-79.478],['Sheppard West',600,280,43.750,-79.462],['Wilson',640,320,43.734,-79.450],['Yorkdale',680,360,43.725,-79.448],['Lawrence West',720,400,43.716,-79.444],['Glencairn',760,440,43.709,-79.441],['Cedarvale',800,480,43.699,-79.435],['St Clair West',800,535,43.684,-79.415],['Dupont',800,590,43.675,-79.407],['Spadina',750,650,43.667,-79.404],['St George',850,650,43.668,-79.399],['Museum',850,730,43.667,-79.394],['Queen’s Park',850,810,43.660,-79.390],['St Patrick',850,890,43.655,-79.389],['Osgoode',850,970,43.651,-79.386],['St Andrew',850,1050,43.647,-79.384],['Union',980,1110,43.6453,-79.3806],['King',1110,1050,43.649,-79.378],['Queen',1110,970,43.652,-79.379],['TMU',1110,890,43.656,-79.380],['College',1110,810,43.661,-79.383],['Wellesley',1110,730,43.665,-79.384],['Bloor–Yonge',1110,650,43.671,-79.386],['Rosedale',1110,590,43.676,-79.389],['Summerhill',1110,535,43.682,-79.391],['St Clair',1110,480,43.688,-79.394],['Davisville',1110,425,43.698,-79.397],['Eglinton',1110,370,43.707,-79.398],['North York Centre',1110,150,43.769,-79.413],['Finch',1110,90,43.781,-79.415]]);
-// Insert the three north-Yonge stops in their geographic order.
-const north=[['Lawrence',1110,315,43.725,-79.402],['York Mills',1110,260,43.745,-79.406],['Sheppard–Yonge',1110,205,43.762,-79.411]];
-const ni=routes[1].findIndex(s=>s.name==='North York Centre');for(const [i,a] of north.entries()){const [name,x,y,lat,lon]=a;const s={id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,x,y,lat,lon,lines:[1]};stations.push(s);routes[1].splice(ni+i,0,s)}
-route(2,[['Kipling',50,650,43.638,-79.536],['Islington',100,650,43.645,-79.524],['Royal York',150,650,43.649,-79.511],['Old Mill',200,650,43.651,-79.495],['Jane',250,650,43.650,-79.484],['Runnymede',300,650,43.652,-79.475],['High Park',350,650,43.654,-79.466],['Keele',400,650,43.656,-79.460],['Dundas West',450,650,43.657,-79.453],['Lansdowne',500,650,43.660,-79.442],['Dufferin',550,650,43.661,-79.435],['Ossington',600,650,43.662,-79.426],['Christie',650,650,43.664,-79.418],['Bathurst',700,650,43.666,-79.411],['Spadina',750,650],['St George',850,650],['Bay',980,650,43.670,-79.390],['Bloor–Yonge',1110,650],['Sherbourne',1170,650,43.672,-79.376],['Castle Frank',1230,650,43.674,-79.369],['Broadview',1290,650,43.677,-79.359],['Chester',1350,650,43.679,-79.352],['Pape',1410,650,43.680,-79.345],['Donlands',1470,650,43.681,-79.338],['Greenwood',1530,650,43.683,-79.330],['Coxwell',1590,650,43.684,-79.323],['Woodbine',1650,650,43.687,-79.313],['Main Street',1710,650,43.690,-79.302],['Victoria Park',1770,650,43.695,-79.289],['Warden',1830,650,43.712,-79.279],['Kennedy',1890,590,43.732,-79.264]]);
-route(4,[['Sheppard–Yonge',1110,205],['Bayview',1210,205,43.766,-79.386],['Bessarion',1310,205,43.769,-79.376],['Leslie',1410,205,43.771,-79.366],['Don Mills',1510,205,43.775,-79.346]]);
-route(5,[['Mount Dennis',80,480,43.689,-79.488],['Keelesdale',200,480,43.691,-79.475],['Caledonia',320,480,43.693,-79.465],['Fairbank',440,480,43.696,-79.450],['Oakwood',560,480,43.697,-79.442],['Cedarvale',800,480],['Forest Hill',880,450,43.701,-79.426],['Chaplin',950,420,43.704,-79.417],['Avenue',1020,395,43.705,-79.406],['Eglinton',1110,370],['Mount Pleasant',1190,370,43.708,-79.390],['Leaside',1270,370,43.711,-79.367],['Laird',1350,370,43.713,-79.360],['Sunnybrook Park',1430,370,43.718,-79.349],['Don Valley',1510,370,43.721,-79.338],['Aga Khan Park & Museum',1590,370,43.725,-79.332],['Wynford',1670,370,43.727,-79.324],['Sloane',1750,370,43.725,-79.315],['O’Connor',1830,370,43.728,-79.303],['Pharmacy',1890,400,43.730,-79.288],['Hakimi Lebovic',1890,430,43.731,-79.282],['Golden Mile',1890,460,43.732,-79.277],['Birchmount',1890,490,43.733,-79.272],['Ionview',1890,535,43.734,-79.268],['Kennedy',1890,590]]);
-route(6,[['Humber College',60,200,43.729,-79.606],['Westmore',87,200,43.735,-79.600],['Martin Grove',114,200,43.738,-79.595],['Albion',141,200,43.741,-79.588],['Stevenson',168,200,43.744,-79.582],['Mount Olive',195,200,43.746,-79.578],['Rowntree Mills',222,200,43.748,-79.572],['Pearldale',249,200,43.750,-79.565],['Duncanwoods',276,200,43.752,-79.557],['Milvan Rumike',303,200,43.754,-79.551],['Emery',330,200,43.755,-79.543],['Signet Arrow',357,200,43.757,-79.537],['Norfinch Oakdale',384,200,43.758,-79.528],['Jane Finch',411,200,43.760,-79.519],['Driftwood',438,200,43.762,-79.513],['Tobermory',465,200,43.763,-79.504],['Sentinel',492,200,43.764,-79.497],['Finch West',520,200]]);
+route(1,[
+['Vaughan Metropolitan Centre',368,330,43.794,-79.527],
+['Highway 407',368,378,43.784,-79.523],
+['Pioneer Village',415,428,43.777,-79.510],
+['York University',461,478,43.774,-79.499],
+['Finch West',508,528,43.765,-79.491],
+['Downsview Park',546,569,43.754,-79.478],
+['Sheppard West',584,610,43.750,-79.462],
+['Wilson',584,654,43.734,-79.450],
+['Yorkdale',584,688,43.725,-79.448],
+['Lawrence West',584,722,43.716,-79.444],
+['Glencairn',584,756,43.709,-79.441],
+['Cedarvale',584,784,43.699,-79.435],
+['St Clair West',636,842,43.684,-79.415],
+['Dupont',689,932,43.675,-79.407],
+['Spadina',689,961,43.667,-79.404],
+['St George',736,961,43.668,-79.399],
+['Museum',736,1027,43.667,-79.394],
+['Queen’s Park',736,1089,43.660,-79.390],
+['St Patrick',736,1150,43.655,-79.389],
+['Osgoode',736,1211,43.651,-79.386],
+['St Andrew',736,1271,43.647,-79.384],
+['Union',782.5,1346.5,43.6453,-79.3806],
+['King',829,1271,43.649,-79.378],
+['Queen',829,1211,43.652,-79.379],
+['TMU',829,1150,43.656,-79.380],
+['College',829,1089,43.661,-79.383],
+['Wellesley',829,1027,43.665,-79.384],
+['Bloor–Yonge',829,961,43.671,-79.386],
+['Rosedale',829,927,43.676,-79.389],
+['Summerhill',829,893,43.682,-79.391],
+['St Clair',829,859,43.688,-79.394],
+['Davisville',829,825,43.698,-79.397],
+['Eglinton',829,784,43.707,-79.398],
+['Lawrence',829,722,43.725,-79.402],
+['York Mills',829,654,43.745,-79.406],
+['Sheppard–Yonge',829,616,43.762,-79.411],
+['North York Centre',829,567,43.769,-79.413],
+['Finch',829,496,43.781,-79.415]
+]);
+route(2,[
+['Kipling',177,961,43.638,-79.536],['Islington',212,961,43.645,-79.524],['Royal York',247,961,43.649,-79.511],['Old Mill',283,961,43.651,-79.495],['Jane',317,961,43.650,-79.484],['Runnymede',353,961,43.652,-79.475],['High Park',388,961,43.654,-79.466],['Keele',423,961,43.656,-79.460],['Dundas West',458,961,43.657,-79.453],['Lansdowne',493,961,43.660,-79.442],['Dufferin',528,961,43.661,-79.435],['Ossington',564,961,43.662,-79.426],['Christie',598,961,43.664,-79.418],['Bathurst',633,961,43.666,-79.411],['Spadina',689,961],['St George',736,961],['Bay',782,961,43.670,-79.390],['Bloor–Yonge',829,961],
+['Sherbourne',884,961,43.672,-79.376],['Castle Frank',919,961,43.674,-79.369],['Broadview',954,961,43.677,-79.359],['Chester',989,961,43.679,-79.352],['Pape',1024,961,43.680,-79.345],['Donlands',1060,961,43.681,-79.338],['Greenwood',1095,961,43.683,-79.330],['Coxwell',1130,961,43.684,-79.323],['Woodbine',1165,961,43.687,-79.313],['Main Street',1200,961,43.690,-79.302],['Victoria Park',1259,902,43.695,-79.289],['Warden',1317,843,43.712,-79.279],['Kennedy',1376,784,43.732,-79.264]
+]);
+route(4,[['Sheppard–Yonge',829,616],['Bayview',891,616,43.766,-79.386],['Bessarion',953,616,43.769,-79.376],['Leslie',1015,616,43.771,-79.366],['Don Mills',1078,616,43.775,-79.346]]);
+route(5,[
+['Mount Dennis',364,784,43.689,-79.488],['Keelesdale',405,784,43.691,-79.475],['Caledonia',446,784,43.693,-79.465],['Fairbank',487,784,43.696,-79.450],['Oakwood',528,784,43.697,-79.442],['Cedarvale',584,784],['Forest Hill',649,784,43.701,-79.426],['Chaplin',706,784,43.704,-79.417],['Avenue',763,784,43.705,-79.406],['Eglinton',829,784],
+['Mount Pleasant',884,784,43.708,-79.390],['Leaside',919,784,43.711,-79.367],['Laird',954,784,43.713,-79.360],['Sunnybrook Park',990,784,43.718,-79.349],['Don Valley',1025,784,43.721,-79.338],['Aga Khan Park & Museum',1060,784,43.725,-79.332],['Wynford',1095,784,43.727,-79.324],['Sloane',1130,784,43.725,-79.315],['O’Connor',1165,784,43.728,-79.303],['Pharmacy',1201,784,43.730,-79.288],['Hakimi Lebovic',1236,784,43.731,-79.282],['Golden Mile',1271,784,43.732,-79.277],['Birchmount',1306,784,43.733,-79.272],['Ionview',1341,784,43.734,-79.268],['Kennedy',1376,784]
+]);
+route(6,[
+['Humber College',111,528,43.729,-79.606],['Westmore',136,528,43.735,-79.600],['Martin Grove',159,528,43.738,-79.595],['Albion',182,528,43.741,-79.588],['Stevenson',207,528,43.744,-79.582],['Mount Olive',230,528,43.746,-79.578],['Rowntree Mills',253,528,43.748,-79.572],['Pearldale',278,528,43.750,-79.565],['Duncanwoods',300,528,43.752,-79.557],['Milvan Rumike',325,528,43.754,-79.551],['Emery',349,528,43.755,-79.543],['Signet Arrow',371,528,43.757,-79.537],['Norfinch Oakdale',396,528,43.758,-79.528],['Jane Finch',420,528,43.760,-79.519],['Driftwood',442,528,43.762,-79.513],['Tobermory',467,528,43.763,-79.504],['Sentinel',491,528,43.764,-79.497],['Finch West',508,528]
+]);
+const lineNumbers=[
+{n:1,x:368,y:292},{n:1,x:829,y:458},
+{n:6,x:72,y:528},{n:6,x:548,y:508},
+{n:4,x:786,y:616},{n:4,x:1122,y:616},
+{n:5,x:322,y:784},{n:5,x:1422,y:784},
+{n:2,x:138,y:961},{n:2,x:1466,y:784}
+];
 const places=[];
 function place(name,cat,lat,lon,desc,url,free=false,image=''){places.push({id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,cat,lat,lon,desc,url,free,image});}
 place('Royal Ontario Museum','Culture',43.6677,-79.3948,'A world of dinosaurs, art, and extraordinary architecture.','https://www.rom.on.ca',false,'https://a.travel-assets.com/findyours-php/viewfinder/images/res60/49000/49248-Royal-Ontario-Museum.jpg');
