@@ -1,14 +1,13 @@
 # StationaryTO
 
-> An independent guide to Toronto’s subway and light rail. Pick a station on Lines 1, 2, 4, 5, or 6 and see live nearby places, today’s events, walking directions from that station, and the TTC’s published fares.
+> Independent Toronto tourism guide powered by an interactive subway map.
 
-The fuller index is [llms.txt](https://www.stationaryto.com/llms.txt). This file exists so either address answers the same way.
+The fuller index is https://www.stationaryto.com/llms.txt.
 
-StationaryTO is one page at https://www.stationaryto.com/. It is not the TTC map, a trip planner, or a live service board.
-
-- Lines: 1 Yonge–University, 2 Bloor–Danforth, 4 Sheppard, 5 Eglinton, 6 Finch West
-- Places: Wikipedia geosearch, Wikidata, and OpenStreetMap, loaded when a station is opened
-- Events: Has Things, for today’s date in Toronto
-- Walking directions start at the selected station
-- Fares follow https://www.ttc.ca/Fares-and-passes
-- Checklist data stays in the visitor’s browser
+Map: https://www.stationaryto.com/
+Stations: https://www.stationaryto.com/stations/
+Guides: https://www.stationaryto.com/guides/
+Privacy: https://www.stationaryto.com/privacy/
+Sources: https://www.stationaryto.com/sources/
+ads.txt: https://www.stationaryto.com/ads.txt
+Sitemap: https://www.stationaryto.com/sitemap.xml

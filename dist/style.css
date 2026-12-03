@@ -128,7 +128,7 @@ dialog li a{color:#fff}
 #app:focus{outline:none}
 #app:focus-visible{outline:3px solid #fff;outline-offset:-8px}
 .map-footnote,.distance-note,.range-scale{color:#cfcfcf}
-.map-footnote button,.map-footnote a{color:#fff;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}
+.map-footnote button,.map-footnote a{color:#fff;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;pointer-events:auto}
 .map-controls button,.tooltip-close,.panel-close,.close-dialog,.navbtn,.helpbtn{min-width:44px;min-height:44px}
 .tooltip-close,.panel-close,.close-dialog{display:grid;place-items:center}
 .search-results button{min-height:44px}

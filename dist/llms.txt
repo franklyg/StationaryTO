@@ -1,25 +1,157 @@
 # StationaryTO
 
-> An independent guide to Toronto’s subway and light rail. Pick a station on Lines 1, 2, 4, 5, or 6 and see live nearby places, today’s events, walking directions from that station, and the TTC’s published fares.
+> An independent Toronto tourism guide powered by an interactive subway map. Pick a station on Lines 1, 2, 4, 5, or 6 and see live nearby places, today’s events, walking directions from that station, and published TTC fares.
 
-StationaryTO is one page. Station names, places, and events are drawn in the browser, so they are not separate URLs. It is not the TTC map, a trip planner, or a live service board, and it is not affiliated with or endorsed by the Toronto Transit Commission.
+StationaryTO is not the TTC map, a trip planner, or a live service board, and it is not affiliated with or endorsed by the Toronto Transit Commission.
 
 ## Pages
 
-- [StationaryTO](https://www.stationaryto.com/): Map, station explorer, fares, and a checklist saved only in the visitor’s browser
+- [Map](https://www.stationaryto.com/): Interactive schematic of the current subway and light rail
+- [Stations](https://www.stationaryto.com/stations/): Index of crawlable station pages
+- [Guides](https://www.stationaryto.com/guides/): Original visitor guides
+- [About](https://www.stationaryto.com/about/)
+- [Contact](https://www.stationaryto.com/contact/)
+- [Privacy](https://www.stationaryto.com/privacy/)
+- [Terms](https://www.stationaryto.com/terms/)
+- [Sources](https://www.stationaryto.com/sources/)
+- [Disclaimer](https://www.stationaryto.com/disclaimer/)
+- [ads.txt](https://www.stationaryto.com/ads.txt)
+- [sitemap.xml](https://www.stationaryto.com/sitemap.xml)
+
+## Guides
+
+- [How to use the TTC as a tourist](https://www.stationaryto.com/guides/ttc-tourist-guide/)
+- [Best TTC stops for tourists](https://www.stationaryto.com/guides/best-ttc-stops/)
+- [Free things to do in Toronto by subway](https://www.stationaryto.com/guides/free-things-to-do/)
+- [Exploring Toronto without a car](https://www.stationaryto.com/guides/car-free-toronto/)
+- [Best subway stops for food and drink](https://www.stationaryto.com/guides/food-and-drinks/)
+- [A short history of Toronto’s subway, for riders](https://www.stationaryto.com/guides/subway-history/)
+- [A weekend in Toronto by TTC](https://www.stationaryto.com/guides/weekend-itinerary/)
+- [Hidden gems along Line 2](https://www.stationaryto.com/guides/line-2-hidden-gems/)
+
+## Stations
+
+- [Vaughan Metropolitan Centre](https://www.stationaryto.com/stations/vaughan-metropolitan-centre/)
+- [Highway 407](https://www.stationaryto.com/stations/highway-407/)
+- [Pioneer Village](https://www.stationaryto.com/stations/pioneer-village/)
+- [York University](https://www.stationaryto.com/stations/york-university/)
+- [Finch West](https://www.stationaryto.com/stations/finch-west/)
+- [Downsview Park](https://www.stationaryto.com/stations/downsview-park/)
+- [Sheppard West](https://www.stationaryto.com/stations/sheppard-west/)
+- [Wilson](https://www.stationaryto.com/stations/wilson/)
+- [Yorkdale](https://www.stationaryto.com/stations/yorkdale/)
+- [Lawrence West](https://www.stationaryto.com/stations/lawrence-west/)
+- [Glencairn](https://www.stationaryto.com/stations/glencairn/)
+- [Cedarvale](https://www.stationaryto.com/stations/cedarvale/)
+- [St Clair West](https://www.stationaryto.com/stations/st-clair-west/)
+- [Dupont](https://www.stationaryto.com/stations/dupont/)
+- [Spadina](https://www.stationaryto.com/stations/spadina/)
+- [St George](https://www.stationaryto.com/stations/st-george/)
+- [Museum](https://www.stationaryto.com/stations/museum/)
+- [Queen’s Park](https://www.stationaryto.com/stations/queen-s-park/)
+- [St Patrick](https://www.stationaryto.com/stations/st-patrick/)
+- [Osgoode](https://www.stationaryto.com/stations/osgoode/)
+- [St Andrew](https://www.stationaryto.com/stations/st-andrew/)
+- [Union](https://www.stationaryto.com/stations/union/)
+- [King](https://www.stationaryto.com/stations/king/)
+- [Queen](https://www.stationaryto.com/stations/queen/)
+- [TMU](https://www.stationaryto.com/stations/tmu/)
+- [College](https://www.stationaryto.com/stations/college/)
+- [Wellesley](https://www.stationaryto.com/stations/wellesley/)
+- [Bloor–Yonge](https://www.stationaryto.com/stations/bloor-yonge/)
+- [Rosedale](https://www.stationaryto.com/stations/rosedale/)
+- [Summerhill](https://www.stationaryto.com/stations/summerhill/)
+- [St Clair](https://www.stationaryto.com/stations/st-clair/)
+- [Davisville](https://www.stationaryto.com/stations/davisville/)
+- [Eglinton](https://www.stationaryto.com/stations/eglinton/)
+- [Lawrence](https://www.stationaryto.com/stations/lawrence/)
+- [York Mills](https://www.stationaryto.com/stations/york-mills/)
+- [Sheppard–Yonge](https://www.stationaryto.com/stations/sheppard-yonge/)
+- [North York Centre](https://www.stationaryto.com/stations/north-york-centre/)
+- [Finch](https://www.stationaryto.com/stations/finch/)
+- [Kipling](https://www.stationaryto.com/stations/kipling/)
+- [Islington](https://www.stationaryto.com/stations/islington/)
+- [Royal York](https://www.stationaryto.com/stations/royal-york/)
+- [Old Mill](https://www.stationaryto.com/stations/old-mill/)
+- [Jane](https://www.stationaryto.com/stations/jane/)
+- [Runnymede](https://www.stationaryto.com/stations/runnymede/)
+- [High Park](https://www.stationaryto.com/stations/high-park/)
+- [Keele](https://www.stationaryto.com/stations/keele/)
+- [Dundas West](https://www.stationaryto.com/stations/dundas-west/)
+- [Lansdowne](https://www.stationaryto.com/stations/lansdowne/)
+- [Dufferin](https://www.stationaryto.com/stations/dufferin/)
+- [Ossington](https://www.stationaryto.com/stations/ossington/)
+- [Christie](https://www.stationaryto.com/stations/christie/)
+- [Bathurst](https://www.stationaryto.com/stations/bathurst/)
+- [Bay](https://www.stationaryto.com/stations/bay/)
+- [Sherbourne](https://www.stationaryto.com/stations/sherbourne/)
+- [Castle Frank](https://www.stationaryto.com/stations/castle-frank/)
+- [Broadview](https://www.stationaryto.com/stations/broadview/)
+- [Chester](https://www.stationaryto.com/stations/chester/)
+- [Pape](https://www.stationaryto.com/stations/pape/)
+- [Donlands](https://www.stationaryto.com/stations/donlands/)
+- [Greenwood](https://www.stationaryto.com/stations/greenwood/)
+- [Coxwell](https://www.stationaryto.com/stations/coxwell/)
+- [Woodbine](https://www.stationaryto.com/stations/woodbine/)
+- [Main Street](https://www.stationaryto.com/stations/main-street/)
+- [Victoria Park](https://www.stationaryto.com/stations/victoria-park/)
+- [Warden](https://www.stationaryto.com/stations/warden/)
+- [Kennedy](https://www.stationaryto.com/stations/kennedy/)
+- [Bayview](https://www.stationaryto.com/stations/bayview/)
+- [Bessarion](https://www.stationaryto.com/stations/bessarion/)
+- [Leslie](https://www.stationaryto.com/stations/leslie/)
+- [Don Mills](https://www.stationaryto.com/stations/don-mills/)
+- [Mount Dennis](https://www.stationaryto.com/stations/mount-dennis/)
+- [Keelesdale](https://www.stationaryto.com/stations/keelesdale/)
+- [Caledonia](https://www.stationaryto.com/stations/caledonia/)
+- [Fairbank](https://www.stationaryto.com/stations/fairbank/)
+- [Oakwood](https://www.stationaryto.com/stations/oakwood/)
+- [Forest Hill](https://www.stationaryto.com/stations/forest-hill/)
+- [Chaplin](https://www.stationaryto.com/stations/chaplin/)
+- [Avenue](https://www.stationaryto.com/stations/avenue/)
+- [Mount Pleasant](https://www.stationaryto.com/stations/mount-pleasant/)
+- [Leaside](https://www.stationaryto.com/stations/leaside/)
+- [Laird](https://www.stationaryto.com/stations/laird/)
+- [Sunnybrook Park](https://www.stationaryto.com/stations/sunnybrook-park/)
+- [Don Valley](https://www.stationaryto.com/stations/don-valley/)
+- [Aga Khan Park & Museum](https://www.stationaryto.com/stations/aga-khan-park-museum/)
+- [Wynford](https://www.stationaryto.com/stations/wynford/)
+- [Sloane](https://www.stationaryto.com/stations/sloane/)
+- [O’Connor](https://www.stationaryto.com/stations/o-connor/)
+- [Pharmacy](https://www.stationaryto.com/stations/pharmacy/)
+- [Hakimi Lebovic](https://www.stationaryto.com/stations/hakimi-lebovic/)
+- [Golden Mile](https://www.stationaryto.com/stations/golden-mile/)
+- [Birchmount](https://www.stationaryto.com/stations/birchmount/)
+- [Ionview](https://www.stationaryto.com/stations/ionview/)
+- [Humber College](https://www.stationaryto.com/stations/humber-college/)
+- [Westmore](https://www.stationaryto.com/stations/westmore/)
+- [Martin Grove](https://www.stationaryto.com/stations/martin-grove/)
+- [Albion](https://www.stationaryto.com/stations/albion/)
+- [Stevenson](https://www.stationaryto.com/stations/stevenson/)
+- [Mount Olive](https://www.stationaryto.com/stations/mount-olive/)
+- [Rowntree Mills](https://www.stationaryto.com/stations/rowntree-mills/)
+- [Pearldale](https://www.stationaryto.com/stations/pearldale/)
+- [Duncanwoods](https://www.stationaryto.com/stations/duncanwoods/)
+- [Milvan Rumike](https://www.stationaryto.com/stations/milvan-rumike/)
+- [Emery](https://www.stationaryto.com/stations/emery/)
+- [Signet Arrow](https://www.stationaryto.com/stations/signet-arrow/)
+- [Norfinch Oakdale](https://www.stationaryto.com/stations/norfinch-oakdale/)
+- [Jane Finch](https://www.stationaryto.com/stations/jane-finch/)
+- [Driftwood](https://www.stationaryto.com/stations/driftwood/)
+- [Tobermory](https://www.stationaryto.com/stations/tobermory/)
+- [Sentinel](https://www.stationaryto.com/stations/sentinel/)
 
 ## What an assistant can rely on
 
 - Lines in the diagram: 1 Yonge–University, 2 Bloor–Danforth, 4 Sheppard, 5 Eglinton, 6 Finch West
-- Places load when a station is opened, from the Wikipedia geosearch API, Wikidata, and OpenStreetMap through Nominatim and Overpass
-- Events load for the current date in Toronto from Has Things (hasthings.com)
-- Walking directions open in Google Maps and start at the selected station
-- Fare prices in the Fares panel are the TTC’s published prices, not a live fare API
-- Children 12 and under ride free. A PRESTO card is the way to pay a youth, senior, or Fair Pass fare
+- Station pages are original walking notes. Live places still load in the map from Wikipedia geosearch, Wikidata, and OpenStreetMap
+- Events load for the current date in Toronto from Has Things
+- Walking directions start at the selected station
+- Fare prices are the TTC’s published prices, not a live fare API
 - The checklist never leaves the browser
 
 ## Sources
 
-- [TTC fares and passes](https://www.ttc.ca/Fares-and-passes): Official prices and where to buy them
-- [PRESTO](https://www.prestocard.ca): Buy or load a card
-- [TTC routes and schedules](https://www.ttc.ca/routes-and-schedules): Service information this site does not provide
+- [TTC fares and passes](https://www.ttc.ca/Fares-and-passes)
+- [PRESTO](https://www.prestocard.ca)
+- [OpenStreetMap copyright](https://www.openstreetmap.org/copyright)
