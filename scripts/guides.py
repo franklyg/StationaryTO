@@ -1,222 +1,173 @@
+"""Visitor guides. Change an article's updated date only for a substantive edit."""
+
 GUIDES = [
 {
 "slug": "ttc-tourist-guide",
+"updated": "2026-12-13",
 "title": "How to use the TTC as a tourist",
-"eyebrow": "Start here",
-"description": "A practical StationaryTO guide to tapping on, transferring, and seeing Toronto on Lines 1, 2, 4, 5, and 6 without treating the subway as a puzzle.",
-"lede": "Toronto’s subway is not a tourist attraction. It is a tool. Used well, it is the cheapest way to treat a large city as a set of walkable rooms instead of a taxi itinerary.",
+"eyebrow": "First ride",
+"description": "Choose a payment method, see how a two-hour TTC transfer works on a real itinerary and pick the right train from Union.",
+"lede": "At Union, both Line 1 platforms can take you north. For City Hall, look for Finch. For the Royal Ontario Museum, look for Vaughan Metropolitan Centre. The first stop tells you whether you chose the right side.",
 "body": """
-<p>This site is an independent diagram of the current subway and light rail. It is not the TTC, and it will not tell you if a train is late. It will tell you which stop is worth getting off at, and how to pay once you are there.</p>
-<h2>What you are riding</h2>
-<p>Lines 1, 2, and 4 are the older subway. Line 1 is the U-shaped north–south spine, from Finch to Vaughan, through Union. Line 2 is the east–west Bloor–Danforth line, from Kipling to Kennedy. Line 4 is a short east–west shuttle under Sheppard, from Sheppard–Yonge to Don Mills.</p>
-<p>Lines 5 and 6 are light rail in their own tunnels and rights of way. They look like subway in the stations and behave like prepaid street-running systems at the platform: you tap before you board, and there is no fare payment on the vehicle. If you remember one new habit, remember that one.</p>
-<p>Streetcars are a different map. StationaryTO does not draw them. They are useful — especially on King, Queen, Spadina, and St. Clair — but you do not need them to have a full first visit.</p>
-<h2>How to pay</h2>
-<p>Children 12 and under ride free. Everyone 13 and older taps their own card, ticket, or phone. A PRESTO card is the way to get a youth, senior, or Fair Pass price. Debit and credit, including a phone wallet, always charge the adult fare.</p>
-<p>Buy or load PRESTO at a fare vending machine in a subway station, at many Shoppers Drug Marts, or at prestocard.ca. A digital PRESTO card in a phone wallet is free for ages 13 and up. Cash is exact fare and is the most brittle way to ride. Published prices live on the TTC fares page and in the Fares panel on this site’s map; they can change, so check before you travel.</p>
-<p>Two-hour transfers are included on PRESTO, a PRESTO ticket, debit, and credit. That is the whole game for tourists: tap once, change lines, finish the short walk, tap again only when the window has closed.</p>
-<h2>How to move</h2>
-<p>Stand right on escalators. Let people off the train before you board. The busiest transfer in the system is Bloor–Yonge; the calmest useful downtown transfers are St George and Spadina. Union is a railway cathedral sitting on top of a subway station. Follow the concourse names, not your sense of direction, the first time.</p>
-<p>Station names on this site match the stops. Some have new names in daily speech: TMU is still Dundas for a lot of people, Cedarvale is still Eglinton West, Sheppard West is still Downsview in old mouths. The signs in the station are what your ticket cares about.</p>
-<h2>A simple first day</h2>
-<p>Start at Union if you arrived by train or if you are staying downtown. Walk the waterfront, then ride Line 1 to Museum for the ROM, or to Queen for City Hall. When you want a neighbourhood instead of a monument, ride Line 2 to Ossington, Runnymede, or Chester. When you want a museum in a garden, ride Line 5 to Aga Khan Park &amp; Museum.</p>
-<p>The live map on StationaryTO loads nearby places from Wikipedia and OpenStreetMap when you pick a stop. Use that for the last kilometre. Use this guide for the decision to get off.</p>
-<p>For official service notices, delays, and elevator outages, use the TTC site. This project will not pretend to be a control centre.</p>
-"""
-},
-{
-"slug": "best-ttc-stops",
-"title": "Best TTC stops for tourists",
-"eyebrow": "A short list",
-"description": "The subway stops that actually earn a first-time visit to Toronto, with walking notes from Union, Museum, High Park, and a handful of others.",
-"lede": "You do not need every station. You need a handful that turn a tap into a walk you will remember.",
-"body": """
-<p>This is not a ranking of architecture, and it is not every stop with a famous building nearby. It is a visitor’s list: places where getting off the train is the correct next decision.</p>
-<h2>Union</h2>
-<p>If you do one stop, do Union. The building is the civic arrival hall. The waterfront, the CN Tower cluster, Harbourfront, the arena, and the PATH all start from it. It is crowded, and it is still the right place to begin. Walk south for the lake before you ride anywhere else.</p>
-<h2>Museum</h2>
-<p>Museum is the rare station that delivers on the name. The Royal Ontario Museum sits on top of it. The Gardiner Museum, Philosopher’s Walk, and the university are a short walk. If you like cities that keep their collections next to their trains, this is Toronto’s cleanest example.</p>
-<h2>Queen</h2>
-<p>Queen is City Hall, Nathan Phillips Square, and the Eaton Centre. It is not subtle. It is the photograph, the washroom, and the square where people wait for each other. Walk west on Queen if you want shops; walk into the square if you want the civic room.</p>
-<h2>High Park</h2>
-<p>High Park is the large west-end park, not a branding exercise. Cherry blossoms in spring, trails, a hillside, a small zoo. Ride Line 2 west when downtown has been enough pavement. Enter from Bloor and keep walking downhill.</p>
-<h2>Broadview</h2>
-<p>Broadview gives you Riverdale Park’s hillside and the downtown skyline across the Don. It is the east-end postcard, and it is free. Walk up onto the Danforth afterward if you want Greektown without making dinner the whole plan.</p>
-<h2>Ossington</h2>
-<p>Ossington is for an evening. Trinity-Bellwoods Park if it is still light; the restaurants and bars on Ossington Avenue if it is not. It is neighbourhood Toronto rather than souvenir Toronto.</p>
-<h2>St George or Spadina</h2>
-<p>Pick one. St George is campus and a civilised Line 1/2 transfer. Spadina is Chinatown, Koreatown, and the Annex in three directions. Both are more interesting than staying on Yonge for one more stop.</p>
-<h2>Aga Khan Park &amp; Museum</h2>
-<p>Line 5 exists for more than midtown commuting. This stop is a museum, a park, and a piece of architecture that does not look like the rest of the city. Check hours, then give it an afternoon.</p>
-<h2>Runnymede</h2>
-<p>Runnymede is Bloor West Village: a high street that works on foot. No ticketed hall, no skyline. If you want to see how a lot of Toronto actually spends a Saturday, get off here and walk toward High Park.</p>
-<h2>What to skip on a short visit</h2>
-<p>Terminals are for connections. Kipling, Finch, Kennedy, and Highway 407 are machines. Yorkdale is a mall, which may be exactly what you want in February and is a detour in June. Line 6 is new and useful for the west end; it is not a first-day sightseeing line unless you have a reason at Humber College or Jane and Finch.</p>
-<p>Open the <a href="/stations/">station pages</a> for walking notes, or the <a href="/?station=union">live map</a> if you want today’s places around a stop.</p>
-"""
-},
-{
-"slug": "free-things-to-do",
-"title": "Free things to do in Toronto by subway",
-"eyebrow": "No ticket required",
-"description": "Parks, squares, neighbourhood walks, and civic rooms you can reach on the TTC without buying a second admission.",
-"lede": "Toronto sells a lot of tickets. It also gives away hills, markets at their edges, campus quads, and a lakeshore that does not charge admission.",
-"body": """
-<p>Free still costs a fare. Tap on, keep the two-hour window in mind, and treat the city as a sequence of walks.</p>
-<h2>The square and the sign</h2>
-<p>Nathan Phillips Square at Queen station is the civic living room: the old City Hall clock, the new City Hall towers, and the Toronto sign. You can spend twenty minutes or, if there is a market or a skating rink, an hour. You do not need a tour.</p>
-<h2>The lake</h2>
-<p>From Union, walk south. Harbourfront’s public spaces, the boardwalk fragments, and the simple fact of the water are the free version of a waterfront day. You can pay for the tower if you want; you do not have to.</p>
-<h2>High Park</h2>
-<p>The park is the largest easy subway outing that costs nothing at the gate. Trails, a hillside, cherry trees in season, picnic lawns. Ride Line 2 to High Park station and walk in from Bloor.</p>
-<h2>Riverdale Park East</h2>
-<p>Broadview station, then the hill. The skyline view is the whole trick. Sunset is crowded because it works.</p>
-<h2>Campus and legislature</h2>
-<p>Queen’s Park and the University of Toronto around Museum and St George are public enough for a wander. Philosopher’s Walk is a cut of trees between the museum and the colleges. You will not see every interior, and you do not need to.</p>
-<h2>Kensington and Chinatown</h2>
-<p>These are free to walk and only as expensive as what you buy. Spadina station, then south. The pleasure is looking, sniffing, and maybe a bun. It is not a preserved district; it is a working one.</p>
-<h2>The Danforth</h2>
-<p>Chester or Pape. Window shopping and a street that still behaves like a street. Dinner is optional.</p>
-<h2>Ravines</h2>
-<p>Rosedale and Castle Frank are doors into the valley system. Evergreen Brick Works is a longer outing with indoor bits if you want them. Mud is free too. Wear the right shoes.</p>
-<h2>Libraries and malls as civic shelter</h2>
-<p>The Toronto Reference Library above Bay station is a public building you can sit in. Yorkdale and the Eaton Centre are climate-controlled if the weather has turned against you. They are not parks. They are honest winter strategy.</p>
-<h2>What “free” does not mean</h2>
-<p>Hours change. Parks close. Galleries that are free on one night are not free on the next. The live explorer on this site can mark some places as free when the source data says so; treat that as a hint and confirm at the door.</p>
-<p>The TTC fare is still a fare. Children 12 and under ride free. Everyone else should read the <a href="/guides/ttc-tourist-guide/">tourist riding guide</a> before they try to share a PRESTO card.</p>
-"""
-},
-{
-"slug": "car-free-toronto",
-"title": "Exploring Toronto without a car",
-"eyebrow": "On foot, after the tap",
-"description": "How to see Toronto without driving: which subway lines cover the city, when to walk, and when a streetcar or regional train is the better extra.",
-"lede": "A car in central Toronto is a storage problem. The subway is not complete, but it is complete enough that a visitor can ignore the Gardiner for days.",
-"body": """
-<p>The shape of the system is a plus sign with extra arms. Line 1 is the north–south U. Line 2 is the east–west bar. Line 4 nips across North York. Line 5 repeats Bloor’s idea farther north, under Eglinton. Line 6 covers a west-end stretch of Finch that used to be a bus slog.</p>
-<h2>Stay near a stop on purpose</h2>
-<p>If you can choose a hotel, choose one near Line 1 downtown, near Bloor on Line 2, or near Yonge and Eglinton if you like midtown. Union is ideal if you also have a GO or VIA ticket. A beautiful listing a 25-minute walk from the nearest station is how people end up in taxis.</p>
-<h2>Walk the last kilometre</h2>
-<p>StationaryTO’s distance slider exists because the interesting part of a stop is often 400 to 900 metres away. The subway will not deliver you to every doorway. It will deliver you to a corner from which a walk is reasonable. If the walk is not reasonable, widen the slider or pick another stop rather than defaulting to a car.</p>
-<h2>When to add a streetcar</h2>
-<p>Queen, King, and Spadina streetcars cover corridors the subway only crosses. They are slow in traffic and useful anyway. St. Clair’s streetcar in its own right of way is more predictable. You do not need them on a first afternoon if Union, Museum, and a Line 2 neighbourhood already fill the day.</p>
-<h2>When to add GO or UP Express</h2>
-<p>UP Express from Union or Dundas West is the sane way to Pearson if you have luggage. GO is for leaving the city: the lake shore, a game in another municipality, a day in a different downtown. It is not a subway pass. Budget a separate ticket.</p>
-<h2>Weather is part of the network</h2>
-<p>The PATH downtown is a winter and thunderstorm network. Learn a few connections from Union, St Andrew, and Queen rather than memorising the whole underground. In summer, ravines and the lake are the reason not to sit in an air-conditioned car on the DVP.</p>
-<h2>What a car still wins</h2>
-<p>The islands are a ferry, not a subway. Some ravine entries are awkward without a bus. Late-night trips across the city after the two-hour transfer window can be a ride-hail decision. That is not a failure of the TTC so much as a reminder that you are visiting a region, not a theme park with one loop.</p>
-<p>Read <a href="/guides/weekend-itinerary/">a weekend by TTC</a> if you want the plan written out, or <a href="/guides/ttc-tourist-guide/">how to tap on</a> if you have not ridden yet.</p>
-"""
-},
-{
-"slug": "food-and-drinks",
-"title": "Best subway stops for food and drink",
-"eyebrow": "Get off hungry",
-"description": "Neighbourhood subway stops where Toronto is more interesting to eat than downtown’s office lunch, from the Danforth to Spadina and Bloor West.",
-"lede": "Downtown will feed you. The better meals are often one transfer away, on streets that still have a bakery next to a hardware store.",
-"body": """
-<p>StationaryTO does not publish a restaurant list that goes stale. Places on the live map come from OpenStreetMap and Wikipedia when you open a stop. This page is about which stop to open when you are hungry.</p>
-<h2>Spadina</h2>
-<p>Three directions, three moods. South is Chinatown and the edge of Kensington. West on Bloor is Koreatown. North is the Annex. If you cannot decide what you want, get off here and walk until a window convinces you.</p>
-<h2>Ossington</h2>
-<p>An evening strip. Independent rooms, a park nearby if you are early, a busier sidewalk if you are late. Pair it with Christie if you want Koreatown and a pit of grass in the same outing.</p>
-<h2>Pape or Chester</h2>
-<p>The Danforth. Greektown is the headline and not the whole story. Walk the street. If you want a skyline digestif, Broadview and Riverdale Park are the next decision west.</p>
-<h2>Runnymede and Jane</h2>
-<p>Bloor West Village is a high street that takes pride in being one. It is a lunch-and-browse stop, then High Park if you still have legs.</p>
-<h2>St Clair West</h2>
-<p>Corso Italia along St. Clair, with a streetcar if you do not want to walk the whole avenue. It is a different Italian-Toronto than a downtown trattoria aimed at visitors.</p>
-<h2>Summerhill</h2>
-<p>Yonge as a village: food shops, a clock tower, and the feeling that you could do your actual grocery shop here. Not a big night out. A civilised pause.</p>
-<h2>Union and St. Lawrence</h2>
-<p>If you insist on staying downtown, walk from Union or King toward St. Lawrence Market. The market has hours. The surrounding blocks have enough other food that a closed stall is not the end of the day.</p>
-<h2>Oakwood</h2>
-<p>Little Jamaica on Eglinton West. Line 5 made this stretch easier to reach from Yonge without a slow bus. It is a neighbourhood, not a food court with a theme.</p>
-<h2>How to use the live map with this list</h2>
-<p>Pick the stop. Set the mood chip to Food &amp; drink. Widen the distance if the first block is offices. Walking directions start at the station, which is the whole idea: you are navigating from a tap, not from a parked car.</p>
-<p>Hours die. Kitchens close on Mondays. Confirm on the place’s own page from the card on the map before you commit a long ride to a single room.</p>
-"""
-},
-{
-"slug": "subway-history",
-"title": "A short history of Toronto’s subway, for riders",
-"eyebrow": "How the lines got here",
-"description": "The Yonge subway, the Bloor–Danforth line, Sheppard, and the new Eglinton and Finch West light rail — told for people who will ride them tomorrow.",
-"lede": "Toronto opened a subway in 1954 because the streetcars on Yonge could not carry the city that was arriving. Everything since has been an argument about what to build next.",
-"body": """
-<p>You do not need a historian’s map to ride. You do need a sense of why Line 1 is a U, why Line 2 feels like a city, and why Lines 5 and 6 look like a different machine.</p>
-<h2>Line 1 began as Yonge</h2>
-<p>The first stretch ran from Union to Eglinton. The stations were tiled boxes with names you still use. Extensions pushed north to Finch, then arched west and north through the university and the York lands to Vaughan. The U-shape is not a design flourish. It is a century of “we should also serve that side.”</p>
-<p>Some names moved. Eglinton West is Cedarvale. Downsview is Sheppard West. Dundas is TMU. The tunnels remember the old names; the signs try to keep up.</p>
-<h2>Line 2 is the crosstown that worked</h2>
-<p>Bloor–Danforth opened in the 1960s and still does the simple job: take people across the old city from Etobicoke through the Annex and the Danforth into Scarborough. High Park, Ossington, Broadview, and the rest of this site’s east–west wandering exist because that line was built as a street under a street.</p>
-<p>Kennedy became the eastern machine. Kipling became the western one. Plans to go farther have been political footballs for decades. What you can ride today is Kipling to Kennedy, with Line 5 now meeting the east end.</p>
-<h2>Line 4 is a stub with a purpose</h2>
-<p>Sheppard’s subway is short on purpose and short in the way that frustrates people who wanted it longer. Sheppard–Yonge to Don Mills is still the fastest way across that bit of North York. Fairview Mall is a real destination even if the line never became a second Bloor.</p>
-<h2>Lines 5 and 6 are the new habit</h2>
-<p>Eglinton’s Crosstown and Finch West are light rail that mostly does not share asphalt with cars in the central sections. They are the city’s attempt to put trains where buses were bunching. You tap at the platform. You do not treat them like a streetcar you can hop from the curb without thinking.</p>
-<p>They also change which neighbourhoods count as “on the subway.” Little Jamaica, the Golden Mile, Mount Dennis, Jane and Finch, Humber College: these were always on the bus map. They are now on the same kind of diagram as Museum.</p>
-<h2>What this site will not draw</h2>
-<p>Streetcars, planned Scarborough extensions that are not in service as subway on this diagram, and nostalgia maps of stations that have not opened. StationaryTO is a riding guide to the current Lines 1, 2, 4, 5, and 6. History here is in the service of getting off at the right place tomorrow.</p>
-<p>For operations history from the operator, use the TTC. For walking the present tense, use the <a href="/stations/">station pages</a>.</p>
+<h2>Before you reach the gate</h2>
+<p>For an adult visiting for a few days, a contactless debit or credit card saves a trip to a vending machine. Take one card out of your wallet. If you start with your phone, keep using that phone. Switching to the plastic version of the same card can start a second fare.</p>
+<p>Children 12 and under ride free. Each paying rider needs their own payment method. For a youth or senior discount, arrange a PRESTO card with the appropriate fare type. A regular bank card charges the adult price. Check <a href="https://www.ttc.ca/Fares-and-passes">TTC fares and transfer rules</a> for current prices and eligibility.</p>
+<h2>Try a morning with two stops</h2>
+<ol>
+<li><strong>10:00 at <a href="/stations/union/">Union</a>.</strong> Tap at the subway gate. Follow Line 1 toward Finch. The first stop is King and the second is <a href="/stations/queen/">Queen</a>. Leave here and walk west on Queen Street to Nathan Phillips Square.</li>
+<li><strong>11:15 at <a href="/stations/osgoode/">Osgoode</a>.</strong> After the square, keep walking west to University Avenue. Tap the same card at the gate. It is still within two hours of 10:00, so this tap adds no TTC fare. Ride toward Vaughan through St Patrick and Queen’s Park to Museum.</li>
+<li><strong>13:00 after the museum.</strong> Tap again when you re-enter. Budget for a new fare. The 11:15 transfer didn’t restart the clock.</li>
+</ol>
+<p>That example works with PRESTO, a PRESTO Ticket or accepted debit or credit payments. A paper transfer issued for a cash fare covers a continuous one-way trip. A stop for sightseeing breaks that trip.</p>
+<h2>Where to tap next</h2>
+<p>Tap each time you enter through a fare gate, board a bus or streetcar, or use a reader on a Line 5 or 6 platform before boarding. Keep the card, ticket or device available for inspection. When changing subways inside the paid area at <a href="/stations/st-george/">St George</a>, follow the signs to the other line without going out to the street.</p>
+<h2>If the first stop is wrong</h2>
+<p>If you expected King and hear St Andrew, you’re on the University side. For City Hall you can still stay on for Osgoode and walk east. For another destination, check the platform signs before changing direction. The <a href="/stations/">station list</a> gives you a next stop to check in both directions.</p>
 """
 },
 {
 "slug": "weekend-itinerary",
+"updated": "2026-12-13",
 "title": "A weekend in Toronto by TTC",
-"eyebrow": "Two days, a few taps",
-"description": "A two-day Toronto itinerary that uses Lines 1 and 2 on purpose, with a Line 5 option, walking time, and no assumption that you will rent a car.",
-"lede": "A good Toronto weekend is not more attractions. It is one downtown day that includes the lake, and one neighbourhood day that includes a park.",
+"eyebrow": "Two days",
+"description": "A Toronto weekend with a waterfront walk, City Hall, the ROM and a Sunday choice between High Park and Riverdale. Includes stop counts and shorter options.",
+"lede": "Give Saturday to the lake and the museum. On Sunday, choose one end of Line 2. Head west for a long park walk or east for a skyline view followed by dinner.",
 "body": """
-<h2>Saturday: the lake, the civic square, a museum</h2>
-<p>Begin at Union. Walk to the water before the tower crowds settle. You can buy a ticket for the CN Tower or you can let the skyline do the work from the ground. Harbourfront’s public spaces hold a slower hour.</p>
-<p>Ride Line 1 one stop to Queen for City Hall and the square. Eat something simple. Then ride to Museum and spend the afternoon inside the ROM or on Philosopher’s Walk if the weather is kinder than a gallery.</p>
-<p>Evening: Line 2 from St George or Spadina toward Ossington if you want a neighbourhood dinner, or stay downtown around King and the theatres if you already have seats. Tap with enough time that the two-hour transfer is not a puzzle.</p>
-<h2>Sunday: a park and a high street</h2>
-<p>Ride Line 2 west to High Park. Walk downhill. If you still want shops after the trees, Runnymede and Bloor West Village are the next station west of the park in spirit even when you ride back one stop.</p>
-<p>Alternatively, ride Line 2 east to Broadview, sit on the Riverdale hill, then walk the Danforth from Chester or Pape. That is an east-end Sunday instead of a west-end one. You do not need both in the same weekend unless you are training for something.</p>
-<p>If you have a third half-day, Line 5 to Aga Khan Park &amp; Museum is the civically interesting extra. Check hours. Do not make it a squeeze between a flight and Union.</p>
-<h2>Where to stay, in subway terms</h2>
-<p>Downtown on Line 1 saves you thinking. The Annex near Spadina or St George gives you neighbourhood evenings without a long ride. Midtown at Eglinton is fine if you like towers and food and do not mind a transfer to the lake.</p>
-<h2>Rain plan</h2>
-<p>PATH from Union, the Eaton Centre at Queen, the ROM at Museum, Yorkdale if you are already north. Parks are not a rain plan. Markets can be, if they are open.</p>
-<h2>What to leave out</h2>
-<p>Do not collect terminals. Do not ride Line 6 for its own sake unless you have a person or a campus at that end of Finch. Do not schedule both the tower and the ROM and a neighbourhood dinner and a night-time show as if Toronto were a small town with short blocks.</p>
-<p>Open <a href="/?station=union">Union on the live map</a> the night before. Save a couple of places to the checklist. The checklist stays in your browser; it will not help you on a second phone.</p>
+<h2>Saturday morning around Union</h2>
+<p><strong>Allow an hour.</strong> From <a href="/stations/union/">Union</a>, find Bay Street at Front. Walk south under the tracks to Queens Quay. The ferry terminal is just west of Bay. If you only have the morning, stay on the city side and turn west along the waterfront toward York Street. Walk north on York to return to the opposite end of Union.</p>
+<p>If you arrived with bags or a late train has cut the morning short, skip the waterfront loop. The square makes a better short stop because a second subway station waits at the far end.</p>
+<h2>Saturday lunch and the ROM</h2>
+<p>Take Line 1 toward Finch for two stops, King and then <a href="/stations/queen/">Queen</a>. Walk west from Yonge to the Toronto sign. Set aside 45 minutes for the square and more for lunch. Continue west on Queen past Osgoode Hall to <a href="/stations/osgoode/">Osgoode</a>.</p>
+<p>Board toward Vaughan and count three stops to <a href="/stations/museum/">Museum</a>. Leave two or three hours for the galleries. Check the <a href="https://www.rom.on.ca/visit/location-parking">ROM entrance and access directions</a> before you choose a meeting point. For a free finish, walk west on Bloor to the entrance to Philosopher’s Walk and follow the path south into campus.</p>
+<h2>Sunday west, with room for a long lunch</h2>
+<p>From St George take Line 2 toward Kipling for nine stops to <a href="/stations/high-park/">High Park</a>. Enter at Bloor and High Park Avenue. Set your turnaround time before descending toward Grenadier Pond. Reserve at least half the walking budget for the return uphill.</p>
+<p>Once back at Bloor, take the train one stop west to <a href="/stations/runnymede/">Runnymede</a>. Browse west toward Jane for lunch and board there for the ride back. If it’s raining, begin at Runnymede and save the park for another trip.</p>
+<h2>Sunday east, with the view last</h2>
+<p>Start at <a href="/stations/chester/">Chester</a> in the afternoon. Walk west on Danforth for a meal or a snack, then turn south at Broadview for Riverdale Park East. Stay near the top of the hill to see the skyline. Allow at least an hour for the walk and return, plus your meal. To finish near the restaurants after dark, <a href="/guides/line-2-hidden-gems/">reverse the order</a>.</p>
 """
 },
 {
 "slug": "line-2-hidden-gems",
-"title": "Hidden gems along Line 2",
-"eyebrow": "Bloor–Danforth, off the obvious",
-"description": "Line 2 stops worth getting off for even if they are not Union: ravines, village high streets, parks, and east-end hills between Kipling and Kennedy.",
-"lede": "Line 2 is the crosstown most visitors treat as a tunnel between somewhere and downtown. The interesting city is the bit you skip.",
+"updated": "2026-12-13",
+"title": "Four walks between Line 2 stations",
+"eyebrow": "Bloor and Danforth",
+"description": "Four one-way walks on Toronto’s Line 2, from a short picnic run in Koreatown to an afternoon on the Danforth with a skyline detour.",
+"lede": "Start at one station and return from another. Each walk has a landmark to aim for, a point where you can cut it short and an easier way back if the weather turns.",
 "body": """
-<p>This is not a list of secret clubs. It is a list of Line 2 stations where the correct move is to alight even if no guidebook put a star on the name.</p>
-<h2>Old Mill</h2>
-<p>The Humber shows up suddenly. River, trees, a mill site, a valley that does not care that Bloor is up the bank. Walk a little. Ride on when the green is enough.</p>
-<h2>Runnymede</h2>
-<p>Bloor West Village without needing a famous park as an excuse. The high street is the gem: ordinary, walkable, proud of its windows.</p>
-<h2>Keele and Dundas West</h2>
-<p>The Junction’s edge. Independent rooms, a museum in an old industrial building if you walk north, UP Express at Dundas West if you are also the kind of person who has a flight. It is not hidden so much as ignored by people who stay on Yonge.</p>
-<h2>Lansdowne</h2>
-<p>Bloordale in the evening. A neighbourhood restaurant stretch that still feels like a neighbourhood.</p>
-<h2>Christie</h2>
-<p>Christie Pits is a bowl of park with a personality. Koreatown on Bloor is the meal. Together they are a better afternoon than another loop of the Eaton Centre.</p>
-<h2>Castle Frank</h2>
-<p>The ravine. Cabbagetown a walk south. You come for the valley and stay for the streets of houses that look like someone still lives in them.</p>
-<h2>Broadview</h2>
-<p>Not hidden, but skipped by people who think the Danforth is only dinner. The hill in Riverdale Park East is the free skyline.</p>
-<h2>Chester</h2>
-<p>A calmer Danforth door than Pape, with Withrow Park south of the tracks. Start here if you want Greektown without stepping into the thickest crowd first.</p>
-<h2>Greenwood</h2>
-<p>East end in a local key. Park, side streets, Leslieville a walk south. The gem is a slower Line 2, not a monument.</p>
-<h2>Main Street</h2>
-<p>Upper Beaches and a GO connection. A small centre that is neither downtown nor a terminal shed. The lake is still a bus or a walk south; the Danforth is right there.</p>
-<h2>How to ride this list</h2>
-<p>Do not do it in one day. Pick west or east of Yonge. Use Bloor–Yonge or St George to get onto Line 2, then give yourself permission to get off early. The live map will fill in whatever kitchen or park OpenStreetMap knows about today.</p>
-<p>Kennedy and Kipling are not gems. They are how you go somewhere else.</p>
+<h2>Jane to Runnymede for a slow morning</h2>
+<p><strong>Allow 30–60 minutes.</strong> From <a href="/stations/jane/">Jane</a>, walk south to Bloor and turn east. Pick one side for the first few blocks. The bakery windows and small grocers make this a good walk to do before a picnic. At Runnymede Road, turn north for <a href="/stations/runnymede/">the station</a>.</p>
+<p>If you’ve already filled a bag, ride east one stop to High Park. If you’re still browsing, keep walking east on Bloor. The transition from storefronts to the trees along the park is the payoff for taking the longer version.</p>
+<h2>Dundas West to Lansdowne for contemporary art</h2>
+<p><strong>Allow 30 minutes for walking, plus the exhibition.</strong> Head east from <a href="/stations/dundas-west/">Dundas West</a> along Bloor under the rail bridges. Turn south on Sterling Road for the old industrial building at number 158. Check <a href="https://moca.ca/visit/">MOCA’s opening dates</a> first, especially between exhibitions.</p>
+<p>Come back north to Bloor and turn east for <a href="/stations/lansdowne/">Lansdowne</a>. If you have an airport train to catch, reverse the route and finish by Bloor UP instead. Leave a buffer for finding the correct rail platform.</p>
+<h2>Bathurst to Christie with a picnic</h2>
+<p><strong>Allow 30 minutes before sitting down.</strong> From <a href="/stations/bathurst/">Bathurst</a>, go south to Bloor and follow the storefronts west through Koreatown. Buy lunch before crossing Christie Street. The park opens on the northwest corner, with a view down to the baseball diamonds.</p>
+<p>Stay on the rim if you prefer to avoid the slope. In wet weather, choose a table on Bloor. <a href="/stations/christie/">Christie station</a> is just north of Bloor on the other side of Christie Street from the park.</p>
+<h2>Broadview to Chester for a late dinner</h2>
+<p><strong>Allow 60–90 minutes before dinner.</strong> Leave <a href="/stations/broadview/">Broadview</a> and go south past Danforth. The skyline is across the valley on your right at Riverdale Park East. Walk back up Broadview and turn east on Danforth. If the weather rules out the park, start straight along Danforth.</p>
+<p>At Chester Avenue, go north for <a href="/stations/chester/">the subway</a>. Still looking for a table? Continue east toward Pape instead. Either station gets you back west on a train toward Kipling.</p>
+"""
+},
+{
+"slug": "best-ttc-stops",
+"updated": "2026-12-13",
+"title": "Which TTC stop is closest to your plans?",
+"eyebrow": "Choosing an exit",
+"description": "Compare pairs of Toronto stations for City Hall, the ROM, High Park, St. Lawrence Market and the Aga Khan Museum.",
+"lede": "The closest station depends on which door you need and where you’re coming from. These five choices can save a transfer or a long walk around the wrong side of a building.",
+"body": """
+<h2>City Hall from Queen or Osgoode</h2>
+<p>From the Yonge branch, get off at <a href="/stations/queen/">Queen</a> and walk west past the Old City Hall clock tower. From the University branch, choose <a href="/stations/osgoode/">Osgoode</a> and walk east beside the fence of Osgoode Hall. Nathan Phillips Square sits between the two. Staying on the train around Union to reach the opposite side is a long way to save a few blocks.</p>
+<h2>The ROM from Museum or St George</h2>
+<p>Coming from Union, take the Vaughan train to <a href="/stations/museum/">Museum</a> and use the north end for the Royal Ontario Museum. From Line 2, consider leaving at <a href="/stations/st-george/">St George</a> instead of transferring for a single stop. Take Bedford Road south to Bloor, then walk east past the Royal Conservatory. Check the <a href="https://www.rom.on.ca/visit/location-parking">museum’s current entrance directions</a> before counting on a particular door.</p>
+<h2>High Park from High Park or Keele</h2>
+<p>For the main north gate and the walk down toward Grenadier Pond, use <a href="/stations/high-park/">High Park</a>. For the northeast corner at Bloor and Parkside Drive, use <a href="/stations/keele/">Keele</a>. A group meeting at “the park entrance” can end up a subway stop apart. Pick the street corner in advance.</p>
+<h2>St. Lawrence Market from King or Union</h2>
+<p>Start at <a href="/stations/king/">King</a> to see the cathedral and gardens on the way east along King. Turn south at Jarvis for the market. Start at <a href="/stations/union/">Union</a> for a straighter walk east on Front and a view of the wedge-shaped Flatiron Building. Put the market in the middle and take the other route back.</p>
+<h2>Aga Khan Museum from Line 5</h2>
+<p>Use <a href="/stations/aga-khan-park-museum/">Aga Khan Park &amp; Museum</a> as the default. The museum’s address on Wynford Drive can make <a href="/stations/wynford/">Wynford</a> look tempting, but Eglinton crosses above that road and the parkway separates the stops. Check the <a href="https://agakhanmuseum.org/visit/">museum’s visitor information</a> and leave time for the walk across the grounds.</p>
+"""
+},
+{
+"slug": "free-things-to-do",
+"updated": "2026-12-13",
+"title": "Free things to do in Toronto by subway",
+"eyebrow": "No admission charge",
+"description": "Build a low-cost Toronto day with a waterfront loop, a public square, a campus walk or a park. Includes shorter alternatives and fare advice.",
+"lede": "Budget for transit and pack a lunch. These outings give you a view, a place to sit and a route back to the train without booking an attraction.",
+"body": """
+<h2>For a lake view without a ferry ticket</h2>
+<p>Leave <a href="/stations/union/">Union</a> on the Bay Street side and walk south to Queens Quay. Turn west along the water. The ferry docks are a useful landmark, and watching boats arrive from the islands is a good reason to pause. Continue to York Street and turn north to make a short loop, or keep going west toward Harbourfront Centre for more time by the lake.</p>
+<p>The waterfront is exposed to wind. On a cold day, shorten the loop at York and look up at the vaulted ceiling of Union’s Great Hall on the way back. If you want to cross to the islands, budget separately for the <a href="https://www.toronto.ca/explore-enjoy/toronto-island-ferries/ferry-ticket-passenger-information/">City ferry</a>.</p>
+<h2>For architecture on a short break</h2>
+<p>Walk from <a href="/stations/queen/">Queen</a> to <a href="/stations/osgoode/">Osgoode</a> along Queen Street West. Take the south edge of Nathan Phillips Square to see how the clock tower of Old City Hall and the curved towers of its successor frame opposite sides of the square. Turn back toward the pool for the Toronto sign. Bring your own skates if you plan to use the seasonal rink and check whether it’s open first.</p>
+<h2>For a quiet stretch near Bloor</h2>
+<p>From <a href="/stations/museum/">Museum</a> head north to Bloor, then west to the path between the ROM and the Royal Conservatory. Follow Philosopher’s Walk south toward Hoskin Avenue. Return the same way if you have only half an hour, or turn west along Hoskin and north up St George Street to Line 2. The route works entirely outdoors, even when university buildings are closed.</p>
+<h2>For a longer afternoon outdoors</h2>
+<p>Choose <a href="/stations/high-park/">High Park</a> for a wooded walk and a descent toward the pond. The <a href="https://www.toronto.ca/explore-enjoy/parks-recreation/places-spaces/beaches-gardens-attractions/high-park/">City’s park information</a> covers seasonal access and facilities. For a shorter picnic close to the train, try <a href="/stations/christie/">Christie Pits</a> instead.</p>
+<p>Build in a second fare for a long park visit. The <a href="/guides/ttc-tourist-guide/">two-hour transfer</a> runs from your first tap, including the time you spend on the way there.</p>
+"""
+},
+{
+"slug": "car-free-toronto",
+"updated": "2026-12-13",
+"title": "Exploring Toronto without a car",
+"eyebrow": "Airport and rail connections",
+"description": "Compare the TTC airport bus, UP Express and GO connections, then choose a Toronto base and check which transfers qualify for One Fare.",
+"lede": "A flight into Pearson and a hotel near High Park call for a different route than a flight and a hotel beside Union. Start with the station nearest your bed and work backwards.",
+"body": """
+<h2>Arriving at Pearson</h2>
+<p><strong>For the west end of Line 2</strong>, consider the <a href="https://www.ttc.ca/routes-and-schedules/900/1/2138">900 Airport Express</a> from Terminal 1 or 3 to <a href="/stations/kipling/">Kipling</a>. Board the subway toward Kennedy. High Park is six stops from Kipling. This keeps you on the TTC and avoids a downtown detour.</p>
+<p><strong>For a hotel near Front Street</strong>, compare the separate fare for <a href="https://www.upexpress.com/en">UP Express</a> to <a href="/stations/union/">Union</a>. If you can walk from Union, the train may be your only ride. Check the hotel’s street number. Front Street extends well beyond the station.</p>
+<p><strong>For other rail connections</strong>, Bloor UP is a walk from <a href="/stations/dundas-west/">Dundas West</a> on Line 2. Factor in time outdoors and the weight of your luggage. For a destination on Eglinton, look at changing at <a href="/stations/mount-dennis/">Mount Dennis</a> for Line 5 before continuing all the way downtown.</p>
+<h2>When a second train changes the fare</h2>
+<p>GO Transit and UP Express can share a station but have different fare arrangements. On eligible TTC and GO trips, Ontario’s One Fare can cover the TTC portion. Use the same PRESTO card, accepted debit or credit card, or device throughout. Tap off GO at your destination unless a default train trip applies.</p>
+<p>Cash and PRESTO Tickets don’t qualify for One Fare. Budget separately for UP Express. The TTC’s <a href="https://www.ttc.ca/Fares-and-passes/Regional-travel-and-One-Fare">regional travel guide</a> explains the transfer windows in each direction.</p>
+<h2>Test the hotel before you book</h2>
+<p>Pick the last place you plan to visit each evening. For a weekend split between the ROM, High Park and the Danforth, <a href="/stations/st-george/">St George</a> offers a walk to the museum and a direct ride to both neighbourhoods. For a ferry day followed by an early train, staying near Union saves a trip with bags.</p>
+<p>Open the <a href="/">map</a> at the hotel’s proposed station and check the actual walking directions. A short distance across tracks or a ravine can turn into a long trip around them.</p>
+"""
+},
+{
+"slug": "food-and-drinks",
+"updated": "2026-12-13",
+"title": "Where to get off for a meal in Toronto",
+"eyebrow": "Food and drink",
+"description": "Choose a station for a picnic, a pre-show meal or a food walk through Little Jamaica, Koreatown, Greektown or St. Lawrence.",
+"lede": "For dinner before a show, put the venue at the end of your walk. For a picnic, put the shops first. Here’s how to choose a direction on four Toronto food streets.",
+"body": """
+<h2>Little Jamaica for a lunch walk</h2>
+<p>From <a href="/stations/cedarvale/">Cedarvale</a>, ride Line 5 one stop toward Mount Dennis to <a href="/stations/oakwood/">Oakwood</a>. Walk west on Eglinton. Look for bakeries selling patties if you want to eat on the move, or leave time for a sit-down Caribbean lunch. Dufferin Street marks the end of this stretch, with <a href="/stations/fairbank/">Fairbank</a> ready for the trip back.</p>
+<p>Returning downtown on Line 1? Reverse the walk so you finish one stop closer to your transfer. Both directions let you browse without doubling back for the train.</p>
+<h2>Koreatown for a picnic or a shared table</h2>
+<p>Start at <a href="/stations/bathurst/">Bathurst</a> and walk west on Bloor. For a picnic, look for portable choices such as gimbap and pastries. Cross Christie Street for the park and a view over the diamonds. For a hot meal with a group, leave the park until after dinner. <a href="/stations/christie/">Christie</a> is a short walk from the rim.</p>
+<h2>The Danforth before a show</h2>
+<p>For an evening at the Danforth Music Hall, start at <a href="/stations/chester/">Chester</a> and go west on Danforth toward Broadview. Pick a table on the way so the remaining walk gets shorter as you browse. If time is tight, go straight to <a href="/stations/broadview/">Broadview</a> and walk east a short distance to the venue before deciding where to eat.</p>
+<p>Without a deadline, start farther east at Pape. Give yourself time for a bakery stop as well as a meal. You can always take the train from Chester if you’ve had enough walking.</p>
+<h2>St. Lawrence Market for an early start</h2>
+<p>Check <a href="https://www.stlawrencemarket.com/">market hours</a> before riding to <a href="/stations/king/">King</a>. Walk east to Jarvis and south to Front. Try a peameal bacon sandwich if you want a Toronto market staple. If stalls are closed, browse the restaurants along Front on your way west to Union.</p>
+<p>For a specific kitchen, open the <a href="/?station=king">map at King</a>, choose Food &amp; drink and check the venue’s own hours. A listing alone won’t tell you when the kitchen stops taking orders.</p>
+"""
+},
+{
+"slug": "subway-history",
+"updated": "2026-12-13",
+"title": "How Toronto’s subway got its shape",
+"eyebrow": "A ride through history",
+"description": "Trace Toronto’s subway from the original Yonge line to the University curve, the first Line 2 terminals and the newer light rail corridors.",
+"lede": "Ride from Eglinton to St George via Union and you can trace two construction projects without changing trains. The bend at the bottom of the map once marked the end of the ride.",
+"body": """
+<h2>1954 · From Eglinton to Union</h2>
+<p>The first subway connected <a href="/stations/eglinton/">Eglinton</a> and <a href="/stations/union/">Union</a> under the Yonge corridor. Try riding that stretch today. At Bloor you can change to an entire east–west subway. At Eglinton you can cross the city by light rail. Neither choice existed when the original trains ran.</p>
+<p>Watch for <a href="/stations/tmu/">TMU</a> between College and Queen. Older diagrams call this stop Dundas. Comparing the stations on either side is a good way to recognise a renamed stop on an old map.</p>
+<h2>1963 · The curve at Union</h2>
+<p>The University subway extended the route from Union to <a href="/stations/st-george/">St George</a>. Stay on the train through Union and listen for St Andrew. You are heading back north, now on the other side of the financial district. The <a href="https://www.toronto.ca/explore-enjoy/history-art-culture/online-exhibits/web-exhibits/web-exhibits-transportation/the-ttc-100-years-of-moving-toronto/bloor-danforth-university-subway-university-subway/">City archives</a> show how the extension was planned and built.</p>
+<p>For a short version on foot, walk west from King station to St Andrew along King Street. What takes two stops by train via Union is a straight crossing above ground. The same trick works on Queen between Queen and Osgoode.</p>
+<h2>1966 · The first Line 2 terminals</h2>
+<p>The original Bloor–Danforth service ran between <a href="/stations/keele/">Keele</a> and <a href="/stations/woodbine/">Woodbine</a>. Both are through stations now. If you ride east from St George, look out for the crossing of the Don between Castle Frank and Broadview. It’s one of the clearest views of the landscape that the straight line on the diagram hides.</p>
+<h2>2002 and beyond · Routes across the north</h2>
+<p>The Sheppard subway opened between <a href="/stations/sheppard-yonge/">Sheppard–Yonge</a> and <a href="/stations/don-mills/">Don Mills</a> in 2002. Its whole length is four stops after boarding. The <a href="https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/operating-statistics-2015/official-opening-dates">TTC opening chronology</a> records the earlier extensions and the start of Sheppard service.</p>
+<p>Compare that ride with Line 6 west from <a href="/stations/finch-west/">Finch West</a>. Between the underground terminals, the light rail platforms sit on the street. At some crossings you board on a different side of the intersection for the return trip. The TTC illustrates the <a href="https://www.ttc.ca/riding-the-ttc/Line-6-Finch-West/Line-6-layout-and-vehicles">three platform arrangements</a>.</p>
 """
 },
 ]

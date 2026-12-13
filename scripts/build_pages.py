@@ -49,12 +49,6 @@ console.log(JSON.stringify({stations:c.__stations.map(s=>({id:s.id,name:s.name,l
     return json.loads(raw)
 
 
-def ad_region():
-    return """<div class="ad-region" aria-label="Advertisement">
-<p class="ad-label">Advertisement</p>
-</div>"""
-
-
 def json_ld(*objs):
     return "\n".join(f'<script type="application/ld+json">\n{json.dumps(obj, ensure_ascii=False)}\n</script>' for obj in objs)
 
@@ -64,17 +58,13 @@ def breadcrumbs(*parts):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
 
 
-def layout(title, description, canonical, body, current=None, extra="", crumbs="", ads=True):
+def layout(title, description, canonical, body, current=None, extra="", crumbs="", ads=False):
+    active = ' aria-current="page"'
     nav = "".join(
-        f'<a href="{href}"{" aria-current=\"page\"" if current==href else ""}>{label}</a>'
+        f'<a href="{href}"{active if current == href else ""}>{label}</a>'
         for href, label in NAV
     )
     article = f"<article>\n{body}\n</article>"
-    if ads:
-        article = f"""<div class="page">
-{article}
-<aside class="rail">{ad_region()}</aside>
-</div>"""
     inner = f"{crumbs}\n{article}"
     return f"""<!doctype html>
 <html lang="en-CA">
@@ -114,7 +104,7 @@ def layout(title, description, canonical, body, current=None, extra="", crumbs="
 <a class="brand" href="/" aria-label="StationaryTO home">{BRAND}</a>
 <nav class="site-nav" aria-label="Site">{nav}</nav>
 </header>
-<main id="main" class="wrap{' wide' if ads else ''}">
+<main id="main" class="wrap">
 {inner}
 </main>
 <footer class="site-footer">
@@ -150,47 +140,71 @@ def line_pills(lines):
     return "".join(bits)
 
 
-def neighbours(station, routes):
-    found = []
+def ttc_station_url(sid):
+    slug = {
+        "queen-s-park": "queens-park-station",
+        "york-university": "york-university",
+        "aga-khan-park-museum": "Aga-Khan-Park-Museum-Station",
+        "jane-finch": "jane-and-finch-station",
+        "tmu": "TMU-station",
+        "o-connor": "oconnor-station",
+    }.get(sid, f"{sid}-station")
+    return f"https://www.ttc.ca/subway-stations/{slug}"
+
+
+def station_link(stop):
+    return f'<a href="/stations/{stop["id"]}/">{escape(stop["name"])}</a>'
+
+
+def directions(station, by_id, routes):
+    cards = []
     for line in station["lines"]:
         ids = routes[str(line)]
         i = ids.index(station["id"])
-        if i > 0:
-            found.append((line, "West / northbound toward", ids[i - 1]))
-        if i < len(ids) - 1:
-            found.append((line, "East / southbound toward", ids[i + 1]))
-    return found
+        for onward in (ids[:i][::-1], ids[i+1:]):
+            if not onward:
+                continue
+            end = by_id[onward[-1]]
+            first = by_id[onward[0]]
+            goal = next((by_id[k] for k in onward if len(by_id[k]["lines"]) > 1), end)
+            changes = [str(n) for n in goal["lines"] if n != line]
+            count = onward.index(goal["id"]) + 1
+            note = "Next stop" if count == 1 else f"{count} stops"
+            if changes:
+                note += " · Change for Line " + " or ".join(changes)
+            else:
+                note += " · End of the line"
+            intermediate = "" if count == 1 else f'<p>Next stop · {station_link(first)}</p>'
+            cards.append(f"""<div class="card">
+<strong><span class="dot" style="background:{LINES[line][1]}"></span> Line {line} toward {escape(end['name'])}</strong>
+{intermediate}<p>{station_link(goal)}<br><span>{note}</span></p>
+</div>""")
+    return '<div class="card-grid">' + "".join(cards) + "</div>"
 
 
 def station_page(station, by_id, routes):
-    copy = COPY[station["id"]]
-    area, lede, more, tip = copy
+    sid = station["id"]
+    area, lede, more, tip = COPY[sid]
     name = station["name"]
     line_text = ", ".join(f"Line {n}" for n in station["lines"])
     title = f"{name} Station · {line_text} · StationaryTO"
-    description = f"Original walking notes for {name} Station on the TTC {line_text}. Neighbourhood context from StationaryTO, plus a live map of places around the stop."
+    description = f"{name} on {line_text} · {tip}"
     canonical = f"{BASE}/stations/{station['id']}/"
     crumbs = f'<p class="crumbs"><a href="/">Home</a> / <a href="/stations/">Stations</a> / {escape(name)}</p>'
-    adj = []
-    seen = set()
-    for line, label, sid in neighbours(station, routes):
-        if sid in seen:
-            continue
-        seen.add(sid)
-        other = by_id[sid]
-        adj.append(f'<a href="/stations/{sid}/">{escape(other["name"])} <span>Line {line}</span></a>')
-    geo = ""
-    if station.get("lat") is not None:
-        geo = f'<p class="lede" style="font-size:16px;color:#cfcfcf">Approximate coordinates {station["lat"]}, {station["lon"]}. Distances on the live map use a walking allowance, not a routed path.</p>'
+    local_guides = [g for g in GUIDES if f"/stations/{sid}/" in g["body"]]
+    related = "".join(f'<li><a href="/guides/{g["slug"]}/">{escape(g["title"])}</a></li>' for g in local_guides)
+    if related:
+        related = f"<h2>Trips featuring {escape(name)}</h2><ul>{related}</ul>"
+    city = "Vaughan" if sid in ("highway-407", "vaughan-metropolitan-centre") else "Toronto"
     ld = {
         "@context": "https://schema.org",
         "@type": "TrainStation",
         "name": f"{name} Station",
         "url": canonical,
-        "isAccessibleForFree": True,
+        "sameAs": ttc_station_url(sid),
         "description": description,
         "geo": {"@type": "GeoCoordinates", "latitude": station["lat"], "longitude": station["lon"]},
-        "containedInPlace": {"@type": "City", "name": "Toronto", "addressCountry": "CA"},
+        "containedInPlace": {"@type": "City", "name": city, "addressCountry": "CA"},
     }
     bc = breadcrumbs(("Home", f"{BASE}/"), ("Stations", f"{BASE}/stations/"), (f"{name} Station", canonical))
     body = f"""
@@ -198,33 +212,29 @@ def station_page(station, by_id, routes):
 <h1>{escape(name)} Station</h1>
 <div class="meta-row">{line_pills(station['lines'])}</div>
 <p class="lede">{escape(lede)}</p>
-{ad_region()}
 <p>{escape(more)}</p>
+<h2>Finding your way</h2>
 <p>{escape(tip)}</p>
-{geo}
-<p><a class="cta" href="/?station={escape(station['id'])}">Explore live places around {escape(name)}</a>
-<a class="cta secondary" href="/guides/ttc-tourist-guide/">How to ride as a visitor</a></p>
-<h2>Nearby stations</h2>
-<div class="station-list">{''.join(adj)}</div>
-<p class="note">This page is original StationaryTO writing about public geography. Cafes, hours, and today’s events are not copied from Wikipedia. They load live when you open the map. StationaryTO is not affiliated with or endorsed by the Toronto Transit Commission. Fares are the TTC’s published prices.</p>
+<p><a href="{ttc_station_url(sid)}">TTC station details for {escape(name)}</a> · <a href="https://www.ttc.ca/service-advisories">Service advisories</a></p>
+<p><a class="cta" href="/?station={sid}">Explore {escape(name)} on the map</a></p>
+<h2>Which direction to take</h2>
+<p>Choose the train by its destination. Counts include the stop where you get off and assume regular service.</p>
+{directions(station, by_id, routes)}
+{related}
+<p class="note">See <a href="/guides/ttc-tourist-guide/">how transfers work</a> or <a href="/contact/">suggest a correction</a>.</p>
 """
     return layout(title, description, canonical, body, current="/stations/", extra=json_ld(ld, bc), crumbs=crumbs)
 
 
-def stations_index(stations):
-    groups = {n: [] for n in LINES}
-    for s in stations:
-        for n in s["lines"]:
-            groups[n].append(s)
+def stations_index(by_id, routes):
     blocks = []
     for n, (name, color) in LINES.items():
-        links = "".join(f'<a href="/stations/{s["id"]}/">{escape(s["name"])}</a>' for s in groups[n])
+        links = "".join(station_link(by_id[sid]) for sid in routes[str(n)])
         blocks.append(f'<h2><span class="dot" style="background:{color};display:inline-block;margin-right:8px"></span>Line {n} {escape(name)}</h2><div class="station-list">{links}</div>')
     body = f"""
 <p class="eyebrow">The network</p>
-<h1>Every station, as a page</h1>
-<p class="lede">Each stop on Lines 1, 2, 4, 5, and 6 has its own URL, with original walking notes. The interactive map remains the place for live nearby listings.</p>
-{ad_region()}
+<h1>Toronto stations by line</h1>
+<p class="lede">Follow Line 1 from Vaughan through Union to Finch. The other lines run west to east below. Pick a stop for walking tips, train directions and connections.</p>
 {''.join(blocks)}
 """
     return layout(
@@ -248,8 +258,7 @@ def guides_index():
     body = f"""
 <p class="eyebrow">Toronto by subway</p>
 <h1>Guides</h1>
-<p class="lede">Original notes for visitors who want the TTC to do some of the work. The map stays for live places. These pages stay for judgment.</p>
-{ad_region()}
+<p class="lede">Start with a ride from Union, plan two days around the lake and the Danforth, or choose a walk with a different station at each end.</p>
 <div class="card-grid">{cards}</div>
 """
     return layout(
@@ -273,6 +282,7 @@ def guide_page(g):
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": g["title"],
+        "dateModified": g["updated"],
         "description": g["description"],
         "inLanguage": "en-CA",
         "author": {"@type": "Organization", "name": "StationaryTO", "url": BASE},
@@ -286,14 +296,13 @@ def guide_page(g):
 <p class="eyebrow">{escape(g["eyebrow"])}</p>
 <h1>{escape(g["title"])}</h1>
 <p class="lede">{escape(g["lede"])}</p>
-{ad_region()}
+<p class="byline">By StationaryTO · Updated <time datetime="{g["updated"]}">{g["updated"]}</time></p>
 {g["body"]}
-{ad_region()}
+<p class="note">Check <a href="https://www.ttc.ca/service-advisories">TTC service advisories</a> before heading out. <a href="/contact/">Report a change to this guide</a>.</p>
 <h2>More guides</h2>
 <div class="card-grid">{others}</div>
-<p class="note">Original StationaryTO writing. Not a TTC publication. Service changes belong on <a href="https://www.ttc.ca/routes-and-schedules">the TTC’s own pages</a>.</p>
 """
-    return layout(f'{g["title"]} · StationaryTO', g["description"], canonical, body, current="/guides/", extra=json_ld(ld, bc), crumbs=crumbs)
+    return layout(f'{g["title"]} · StationaryTO', g["description"], canonical, body, current="/guides/", extra=json_ld(ld, bc), crumbs=crumbs, ads=True)
 
 
 def legal_about():
@@ -301,22 +310,25 @@ def legal_about():
 <p class="eyebrow">Independent</p>
 <h1>About StationaryTO</h1>
 <p class="lede">StationaryTO is a Toronto tourism guide powered by an interactive subway map. It is not the TTC’s map, a trip planner, or a live service board.</p>
-{ad}
-<p>The project started as a way to pick a station on Lines 1, 2, 4, 5, and 6 and see what is actually around it. The diagram is original. Station names stay in the stops list and on hover, because this is not a reproduction of the official map artwork.</p>
-<p>When you explore a stop on the map, nearby places load at that moment from Wikipedia’s geosearch, Wikidata, and OpenStreetMap through Nominatim and Overpass. Events load for today’s date in Toronto from Has Things. Walking directions start at the station you picked. None of that is a frozen brochure.</p>
-<p>These station and guide pages exist so the same idea can be read and indexed without running the map. They are original writing about public geography, neighbourhoods, and how a visitor might tap on. They are not copied listings.</p>
-<p>StationaryTO is not affiliated with or endorsed by the Toronto Transit Commission. Fares quoted in the map’s Fares panel follow the TTC’s published prices and link back to the TTC and PRESTO.</p>
+<h2>Choosing a walk</h2>
+<p>Start with a place you want to end up. For a skyline view and dinner, for instance, <a href="/stations/broadview/">Broadview</a> puts the Riverdale hill first. Starting at <a href="/stations/chester/">Chester</a> lets you eat along the Danforth before the walk to the view. Our <a href="/guides/line-2-hidden-gems/">Line 2 walks</a> pair stations so you can finish without retracing every block.</p>
+<h2>How we put the guides together</h2>
+<p>StationaryTO is independent of the TTC. We use the operator’s station descriptions for street access, and count stops along the lines shown on our diagram. The directions highlight the next rail connection or the end of the line. They assume regular service. Walking budgets in the guides are suggestions for planning your day, not timed field tests.</p>
+<p>Our neighbourhood recommendations are separate from the map’s live results. The map queries <a href="/sources/">outside services</a> for listings when you explore. Its distances add 25% to a straight line. A ravine, a rail corridor or a single entrance can make the real walk much longer.</p>
+<h2>Recent corrections</h2>
+<p><time datetime="2026-12-13">13 December 2026</time> · We corrected the <a href="/guides/weekend-itinerary/">ride from Union to Queen</a> to include King, clarified <a href="/guides/ttc-tourist-guide/">when to tap during a transfer</a> and put interchange stations in travel order in the <a href="/stations/">line directory</a>.</p>
+<p>Spotted a changed entrance or a misleading direction? <a href="/contact/">Send the page and the correction</a>. For today’s closures, use <a href="https://www.ttc.ca/service-advisories">TTC service advisories</a>.</p>
 <p><a class="cta" href="/">Open the map</a><a class="cta secondary" href="/sources/">Data sources</a></p>
-""".format(ad=ad_region())
+"""
 
 
 def legal_contact():
     return """
 <p class="eyebrow">Write</p>
 <h1>Contact</h1>
-<p class="lede">StationaryTO is a small independent site. The public place to file a correction, a licensing question, or a problem with a page is the GitHub repository.</p>
+<p class="lede">StationaryTO is a small independent site. For corrections or licensing questions, use our public GitHub issue tracker. A GitHub account is required.</p>
 <p><a class="cta" href="https://github.com/franklyg/StationaryTO/issues">Open an issue on GitHub</a></p>
-<p>Please include the page URL. Do not send transit emergency reports here. For service, safety, or lost property, use the TTC. For police or medical emergencies in Toronto, call 911.</p>
+<p>Include the page URL, what changed, when you noticed it and a public source if available. Leave out personal information and travel records. Do not send transit emergency reports here. For service, safety, or lost property, use the TTC. For police or medical emergencies in Toronto, call 911.</p>
 <p>There is no telephone support line and no in-station kiosk. Advertising inquiries can use the same GitHub issue tracker with a subject that starts with “Advertising”.</p>
 """
 
@@ -326,16 +338,16 @@ def legal_privacy():
 <p class="eyebrow">Your data</p>
 <h1>Privacy policy</h1>
 <p class="lede">This policy describes what StationaryTO collects in a browser, what Google and other vendors may collect, and what never leaves your device.</p>
-<p>Last updated 3 December 2026.</p>
+<p>Last updated 13 December 2026.</p>
 <h2>Who we are</h2>
 <p>StationaryTO is an independent website at {BASE}. It is not operated by the Toronto Transit Commission. Contact: <a href="/contact/">Contact</a>.</p>
 <h2>What the site stores on your device</h2>
 <p>The exploration checklist is saved in this browser with local storage. It is not sent to StationaryTO. Clearing the site data deletes it. The map also remembers interface state in the usual way a static page does, in memory, until you leave.</p>
 <h2>Analytics</h2>
-<p>Google Analytics 4 (measurement ID G-NK467TX2RP) records page views and a small set of events: opening a station, exploring a station, and opening fares. Google may use cookies or similar identifiers. You can block this with a browser or OS tracking control, or with Google’s own ads and analytics settings.</p>
+<p>Google Analytics 4 (measurement ID G-NK467TX2RP) records page views and a small set of events: opening a station, exploring a station, and opening fares. Google receives page addresses, device and browser information and IP addresses when requests are made. Google may use cookies or similar identifiers. For visitors in the EEA, UK and Switzerland, the Google tag defaults to denying analytics and ad storage, ad user data and ad personalisation. Measurement requests without cookies may still be sent. See the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>.</p>
 <h2>Advertising</h2>
-<p>Google AdSense (publisher {PUB}) serves ads on this site. Google uses cookies and advertising identifiers to measure ads and, where allowed, to personalise them. Ads may appear in labelled advertisement regions on guides and station pages. The interactive map does not place ads on station controls, empty search results, or the checklist screen.</p>
-<p>Google’s advertising technologies, including cookies, device identifiers, and similar data, are described in Google’s privacy policy and ad settings. You can opt out of personalised Google ads at Google’s ads settings pages. We use Google’s consent defaults in the site script so analytics and ads storage can run; if you use a browser that sends Global Privacy Control or similar signals, your browser may further restrict vendors.</p>
+<p>Only individual visitor guides load the Google AdSense script (publisher {PUB}). If ads are served, Google and its advertising partners may place or read cookies, use web beacons and collect IP addresses, browser information and device identifiers to deliver and measure advertising, limit repetition, prevent fraud and personalise ads where permitted. Prior visits to this and other sites can influence those ads.</p>
+<p>Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner sites</a>. You can manage personalised advertising in <a href="https://myadcenter.google.com/">My Ad Center</a> and manage or delete cookies in your browser.</p>
 <h2>Third-party requests from the map</h2>
 <p>When you explore a station, your browser requests data from Wikipedia, Wikidata, OpenStreetMap Nominatim, Overpass mirrors, and Has Things. Those operators receive your IP address and the station coordinates needed to answer the query. StationaryTO does not sit in the middle of those calls and does not keep a server-side log of them.</p>
 <p>Walking links open Google Maps or Apple Maps, which then follow those companies’ policies.</p>
@@ -374,7 +386,6 @@ def legal_sources():
 <p class="eyebrow">Attribution</p>
 <h1>Data sources, licences, and disclaimer</h1>
 <p class="lede">StationaryTO combines original writing with live public data. Commercial use of that data depends on following each source’s licence, which is why this page exists.</p>
-{ad}
 <h2>Original work</h2>
 <p>The schematic map geometry, the interface, and the station and guide prose on this domain are original StationaryTO work. They are not the TTC’s map artwork and not a copy of Wikipedia articles.</p>
 <h2>OpenStreetMap</h2>
@@ -385,13 +396,13 @@ def legal_sources():
 <h2>Has Things</h2>
 <p>Today’s events load from Has Things (hasthings.com). That feed is credited on the map. Reuse of event data must follow Has Things’ terms and the Open Database Licence where they say it applies.</p>
 <h2>TTC and PRESTO</h2>
-<p>Station names, line numbers, and fare prices are facts published by the TTC and PRESTO. StationaryTO quotes them so a visitor can ride. It does not reproduce official map artwork, logos, or wayfinding posters. Service information belongs on <a href="https://www.ttc.ca/routes-and-schedules">ttc.ca</a>.</p>
+<p>Each station page links to the TTC’s own station description for entrances and platform information. We calculate the next stop and the number of stops to the next rail interchange or terminal from the station order in our map. Compare with <a href="https://www.ttc.ca/routes-and-schedules">TTC routes and maps</a>. The operator publishes <a href="https://www.ttc.ca/Fares-and-passes">fares and transfer rules</a> separately.</p>
 <p><strong>Disclaimer:</strong> StationaryTO is not affiliated with or endorsed by the Toronto Transit Commission, Metrolinx, or PRESTO. The full statement is on the <a href="/disclaimer/">disclaimer</a> page.</p>
 <h2>Google and Apple maps</h2>
 <p>Walking and “open in maps” links hand you to Google Maps or Apple Maps. Those apps then apply their own terms.</p>
 <h2>Advertising</h2>
-<p>Ads are served by Google AdSense. See the <a href="/privacy/">privacy policy</a> and <a href="/ads.txt">ads.txt</a>.</p>
-""".format(ad=ad_region())
+<p>Individual guides may show Google AdSense ads. See the <a href="/privacy/">privacy policy</a> and <a href="/ads.txt">ads.txt</a>.</p>
+"""
 
 
 def legal_disclaimer():
@@ -431,7 +442,7 @@ StationaryTO is not the TTC map, a trip planner, or a live service board, and it
 ## Pages
 
 - [Map]({BASE}/): Interactive schematic of the current subway and light rail
-- [Stations]({BASE}/stations/): Index of crawlable station pages
+- [Stations]({BASE}/stations/): Station walking notes, directions and transfer points
 - [Guides]({BASE}/guides/): Original visitor guides
 - [About]({BASE}/about/)
 - [Contact]({BASE}/contact/)
@@ -477,7 +488,7 @@ def main():
     if missing or extra:
         raise SystemExit(f"copy mismatch missing={missing} extra={extra}")
 
-    write(DIST / "stations" / "index.html", stations_index(stations))
+    write(DIST / "stations" / "index.html", stations_index(by_id, routes))
     for s in stations:
         write(DIST / "stations" / s["id"] / "index.html", station_page(s, by_id, routes))
 
@@ -486,28 +497,29 @@ def main():
         write(DIST / "guides" / g["slug"] / "index.html", guide_page(g))
 
     pages = [
-        ("about", "About StationaryTO", "StationaryTO is an independent Toronto tourism guide powered by an interactive subway map of Lines 1, 2, 4, 5, and 6.", legal_about(), "/about/", True),
-        ("contact", "Contact StationaryTO", "How to reach StationaryTO for corrections, licensing, or advertising questions.", legal_contact(), "/contact/", False),
-        ("privacy", "Privacy policy · StationaryTO", "How StationaryTO uses Google Analytics, Google AdSense, local storage, and live map APIs.", legal_privacy(), "/privacy/", False),
-        ("terms", "Terms of use · StationaryTO", "Terms for using StationaryTO, including independence from the TTC and limits of the schematic map.", legal_terms(), "/terms/", False),
-        ("sources", "Sources, licences, and TTC disclaimer · StationaryTO", "OpenStreetMap, Wikipedia, Has Things, and TTC attribution for StationaryTO, plus a no-affiliation disclaimer.", legal_sources(), "/sources/", True),
-        ("disclaimer", "Disclaimer · StationaryTO", "StationaryTO is not affiliated with or endorsed by the Toronto Transit Commission, Metrolinx, or PRESTO.", legal_disclaimer(), "/disclaimer/", False),
+        ("about", "About StationaryTO", "StationaryTO is an independent Toronto tourism guide powered by an interactive subway map of Lines 1, 2, 4, 5, and 6.", legal_about(), "/about/"),
+        ("contact", "Contact StationaryTO", "How to reach StationaryTO for corrections, licensing, or advertising questions.", legal_contact(), "/contact/"),
+        ("privacy", "Privacy policy · StationaryTO", "How StationaryTO uses Google Analytics, Google AdSense, local storage, and live map APIs.", legal_privacy(), "/privacy/"),
+        ("terms", "Terms of use · StationaryTO", "Terms for using StationaryTO, including independence from the TTC and limits of the schematic map.", legal_terms(), "/terms/"),
+        ("sources", "Sources, licences, and TTC disclaimer · StationaryTO", "OpenStreetMap, Wikipedia, Has Things, and TTC attribution for StationaryTO, plus a no-affiliation disclaimer.", legal_sources(), "/sources/"),
+        ("disclaimer", "Disclaimer · StationaryTO", "StationaryTO is not affiliated with or endorsed by the Toronto Transit Commission, Metrolinx, or PRESTO.", legal_disclaimer(), "/disclaimer/"),
     ]
-    for slug, title, desc, body, current, ads in pages:
+    for slug, title, desc, body, current in pages:
         crumbs = f'<p class="crumbs"><a href="/">Home</a> / {escape(title.split(" ·")[0])}</p>'
-        write(DIST / slug / "index.html", layout(title, desc, f"{BASE}{current}", body, current=current, crumbs=crumbs, ads=ads))
+        write(DIST / slug / "index.html", layout(title, desc, f"{BASE}{current}", body, current=current, crumbs=crumbs))
 
     urls = [
-        (f"{BASE}/", "2026-12-03", "weekly", "1.0"),
-        (f"{BASE}/stations/", "2026-12-03", "weekly", "0.9"),
-        (f"{BASE}/guides/", "2026-12-03", "weekly", "0.9"),
+        (f"{BASE}/", "2026-12-13", "weekly", "1.0"),
+        (f"{BASE}/stations/", "2026-12-13", "weekly", "0.9"),
+        (f"{BASE}/guides/", "2026-12-13", "weekly", "0.9"),
     ]
     for s in stations:
-        urls.append((f"{BASE}/stations/{s['id']}/", "2026-12-03", "monthly", "0.7"))
+        urls.append((f"{BASE}/stations/{s['id']}/", "2026-12-13", "monthly", "0.7"))
     for g in GUIDES:
-        urls.append((f"{BASE}/guides/{g['slug']}/", "2026-12-03", "monthly", "0.8"))
+        urls.append((f"{BASE}/guides/{g['slug']}/", g["updated"], "monthly", "0.8"))
     for slug in ("about", "contact", "privacy", "terms", "sources", "disclaimer"):
-        urls.append((f"{BASE}/{slug}/", "2026-12-03", "yearly", "0.5"))
+        updated = "2026-12-03" if slug in ("terms", "disclaimer") else "2026-12-13"
+        urls.append((f"{BASE}/{slug}/", updated, "yearly", "0.5"))
     (DIST / "sitemap.xml").write_text(sitemap(urls), encoding="utf8")
     (DIST / "llms.txt").write_text(llms(stations), encoding="utf8")
     (DIST / "llm.txt").write_text(

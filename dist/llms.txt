@@ -7,7 +7,7 @@ StationaryTO is not the TTC map, a trip planner, or a live service board, and it
 ## Pages
 
 - [Map](https://www.stationaryto.com/): Interactive schematic of the current subway and light rail
-- [Stations](https://www.stationaryto.com/stations/): Index of crawlable station pages
+- [Stations](https://www.stationaryto.com/stations/): Station walking notes, directions and transfer points
 - [Guides](https://www.stationaryto.com/guides/): Original visitor guides
 - [About](https://www.stationaryto.com/about/)
 - [Contact](https://www.stationaryto.com/contact/)
@@ -21,13 +21,13 @@ StationaryTO is not the TTC map, a trip planner, or a live service board, and it
 ## Guides
 
 - [How to use the TTC as a tourist](https://www.stationaryto.com/guides/ttc-tourist-guide/)
-- [Best TTC stops for tourists](https://www.stationaryto.com/guides/best-ttc-stops/)
+- [A weekend in Toronto by TTC](https://www.stationaryto.com/guides/weekend-itinerary/)
+- [Four walks between Line 2 stations](https://www.stationaryto.com/guides/line-2-hidden-gems/)
+- [Which TTC stop is closest to your plans?](https://www.stationaryto.com/guides/best-ttc-stops/)
 - [Free things to do in Toronto by subway](https://www.stationaryto.com/guides/free-things-to-do/)
 - [Exploring Toronto without a car](https://www.stationaryto.com/guides/car-free-toronto/)
-- [Best subway stops for food and drink](https://www.stationaryto.com/guides/food-and-drinks/)
-- [A short history of Toronto’s subway, for riders](https://www.stationaryto.com/guides/subway-history/)
-- [A weekend in Toronto by TTC](https://www.stationaryto.com/guides/weekend-itinerary/)
-- [Hidden gems along Line 2](https://www.stationaryto.com/guides/line-2-hidden-gems/)
+- [Where to get off for a meal in Toronto](https://www.stationaryto.com/guides/food-and-drinks/)
+- [How Toronto’s subway got its shape](https://www.stationaryto.com/guides/subway-history/)
 
 ## Stations
 

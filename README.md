@@ -51,3 +51,28 @@ Do not commit `.vercel/` or a Vercel token. Details: [Vercel for GitHub](https:/
 - Fares: Toronto Transit Commission
 
 StationaryTO is not affiliated with or endorsed by the Toronto Transit Commission. Checklist data stays in the visitor’s browser.
+
+## Maintaining the station pages and guides
+
+The deployed files are already in `dist/`. Edit the station notes in `scripts/station_copy.py`, visitor articles in `scripts/guides.py` and templates in `scripts/build_pages.py`. Python 3 and Node are needed only to regenerate and check the files.
+
+```sh
+python3 scripts/build_pages.py
+python3 scripts/check_pages.py
+```
+
+Check the affected TTC station pages and venue links after a service change or a correction. Verify street directions and platform choices separately from stop counts. Update the article date and the relevant sitemap dates only when the content changes. Record significant corrections on About. Include generated files when committing the changes.
+
+The offline checker tests local links, sitemap coverage, reachability from the map, canonical URLs, route order, neighbouring stops and AdSense script placement. It cannot verify current street conditions, external content or account settings.
+
+## AdSense review
+
+Only the eight individual guides load Auto ads. Keep the map, station notes, directories and informational pages free of ad scripts. The publisher meta tag and ads.txt remain available for verification.
+
+Before requesting a review, check the published [station directory](https://www.stationaryto.com/stations/), [transfer example](https://www.stationaryto.com/guides/ttc-tourist-guide/) and [Line 2 walks](https://www.stationaryto.com/guides/line-2-hidden-gems/) on a phone. Confirm AdSense placement settings and the [certified consent management setup](https://support.google.com/adsense/answer/13554116?hl=en) for the EEA, UK and Switzerland. Google tag defaults alone do not collect consent.
+
+Use Search Console to check indexing and relevant search queries. Compare returning visitors, guide engagement and map exploration events in GA4 over time. Use recurring questions to choose the next correction or field check. Report only observed traffic.
+
+If the review offers a text field, this summary applies after publication.
+
+> StationaryTO helps visitors explore Toronto by transit. We revised 109 station pages with individual wayfinding tips, train directions, stop counts and links to official TTC station details. We corrected fare and route advice and rewrote eight guides around practical trips, including a timed transfer example and four walks between stations. AdSense now loads only on the individual guides. Our About page explains the sources and recent corrections.
